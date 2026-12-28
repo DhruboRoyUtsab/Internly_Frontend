@@ -1,29 +1,24 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Bricolage_Grotesque, Manrope } from 'next/font/google';
+import { Toaster } from 'sonner';
+import { SessionProvider } from '@/components/session-provider';
+import './globals.css';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const manrope = Manrope({ variable: '--font-manrope', subsets: ['latin'] });
+const bricolage = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: "Internly",
-  description: "Internly web app",
+  title: { default: 'Internly', template: '%s · Internly' },
+  description: 'Internships for verified university students.',
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${manrope.variable} ${bricolage.variable}`}>
+      <body>
+        <SessionProvider>{children}</SessionProvider>
+        <Toaster position="top-right" richColors closeButton />
+      </body>
     </html>
   );
 }

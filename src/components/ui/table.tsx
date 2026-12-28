@@ -1,0 +1,107 @@
+import type { ComponentProps } from 'react';
+import Link from 'next/link';
+import { cn } from '@/lib/cn';
+import type { PageMeta } from '@/lib/api/envelope';
+import { buttonStyles } from './button';
+
+/** Scrolls sideways on small screens instead of breaking the page. */
+export function Table({ className, ...props }: ComponentProps<'table'>) {
+  return (
+    <div className="overflow-x-auto rounded-lg border border-line bg-surface shadow-card">
+      <table className={cn('w-full text-left text-body-s', className)} {...props} />
+    </div>
+  );
+}
+
+export function Th({ className, ...props }: ComponentProps<'th'>) {
+  return (
+    <th
+      scope="col"
+      className={cn(
+        'h-12 border-b border-line bg-page px-4 text-note-s font-semibold whitespace-nowrap text-caption first:pl-6 last:pr-6',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function Td({ className, ...props }: ComponentProps<'td'>) {
+  return (
+    <td
+      className={cn(
+        'h-[76px] border-b border-line px-4 text-ink-2 first:pl-6 last:pr-6 [tr:last-child>&]:border-0',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** Page numbers around the current one, with `null` where numbers are skipped. */
+export function pageNumbers(page: number, totalPages: number): (number | null)[] {
+  const shown = [1, page - 1, page, page + 1, totalPages].filter(
+    (n, index, all) => n >= 1 && n <= totalPages && all.indexOf(n) === index,
+  );
+  return shown.flatMap((n, index) => (index > 0 && n - shown[index - 1] > 1 ? [null, n] : [n]));
+}
+
+/** Server-side pagination through links; other filters in the URL are kept. */
+export function Pagination({
+  meta: { page, limit, total, totalPages },
+  pathname,
+  query = {},
+  noun = 'results',
+}: {
+  meta: PageMeta;
+  pathname: string;
+  query?: Record<string, string | string[] | undefined>;
+  noun?: string;
+}) {
+  if (total === 0) return null;
+  const href = (n: number) => ({ pathname, query: { ...query, page: n } });
+  const step = buttonStyles({ variant: 'secondary', size: 'm' });
+
+  return (
+    <nav aria-label="Pagination" className="flex flex-wrap items-center justify-between gap-4 py-4">
+      <p className="text-body-s text-caption">
+        Showing {(page - 1) * limit + 1} to {Math.min(page * limit, total)} of {total} {noun}
+      </p>
+      {totalPages > 1 && (
+        <div className="flex items-center gap-2">
+          {page > 1 && (
+            <Link href={href(page - 1)} className={step}>
+              Previous
+            </Link>
+          )}
+          {pageNumbers(page, totalPages).map((n, index) =>
+            n === null ? (
+              <span key={`gap-${index}`} className="hidden text-caption sm:inline">
+                …
+              </span>
+            ) : (
+              <Link
+                key={n}
+                href={href(n)}
+                aria-current={n === page ? 'page' : undefined}
+                className={cn(
+                  'hidden size-9 place-items-center rounded-sm text-body-s font-semibold sm:grid',
+                  n === page
+                    ? 'bg-primary text-surface'
+                    : 'border border-line bg-surface text-ink-2',
+                )}
+              >
+                {n}
+              </Link>
+            ),
+          )}
+          {page < totalPages && (
+            <Link href={href(page + 1)} className={step}>
+              Next
+            </Link>
+          )}
+        </div>
+      )}
+    </nav>
+  );
+}

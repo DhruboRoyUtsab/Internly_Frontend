@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Internly frontend
 
-## Getting Started
+Next.js front end for the Internly NestJS API (CSC4161 final term project).
 
-First, run the development server:
+[Figma design](https://www.figma.com/design/B1T2NOsaN4WQnuZhK6dobm/Internly-Full-Design)
+
+## Run
+
+Start the API first (it uses port 3000), then:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
+npm run dev                  # http://localhost:3001
 ```
 
-Open [http://localhost:3001](http://localhost:3001) with your browser to see the result.
+Before you push:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm run format` formats the code.
 
-## Learn More
+## Where things go
 
-To learn more about Next.js, take a look at the following resources:
+| Path                                    | What                                                                                                                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/app/(site)/`                       | Public pages, with header and footer                                                                                                                                           |
+| `src/app/(site)/student/`, `recruiter/` | Pages for that role only. The layout checks it.                                                                                                                                |
+| `src/app/admin/`                        | Admin pages, with the sidebar                                                                                                                                                  |
+| `src/components/ui/`                    | Shared components: `Button`, `Input`, `Select`, `Textarea`, `Modal`, `Table`, `Pagination`, `Card`, `Badge`, `Alert`, `Avatar`, `Stat`, `Skeleton`, `EmptyState`, `ErrorState` |
+| `src/config/navigation.ts`              | The agreed URL of every main page                                                                                                                                              |
+| `src/hooks/`                            | `useDebouncedValue`, `useQueryFilters`                                                                                                                                         |
+| `src/lib/api/`                          | API client                                                                                                                                                                     |
+| `src/lib/auth/`                         | Session and role checks                                                                                                                                                        |
+| `src/app/globals.css`                   | Design tokens from Figma                                                                                                                                                       |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Rules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Calling the API**
 
-## Deploy on Vercel
+| From                                   | Use                                                              |
+| -------------------------------------- | ---------------------------------------------------------------- |
+| Server Component, signed-in data (SSR) | `serverApi('/student-profile/me')`                               |
+| Server Component, public data (SSG)    | `publicApi('/subscription-plans', { next: { revalidate: 60 } })` |
+| Client Component (CSR)                 | `api('/saved-internships')`                                      |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Each has a `...WithMeta` version that also returns pagination. They throw `ApiError` with `status` and `messages`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The tokens are in httpOnly cookies, so browser code cannot read them. Browser calls go through `/api/backend/*`, which adds the token. The API therefore needs no CORS setup for this app.
+
+**Signed-in user:** `useSession()` in Client Components, `requireUser()` or `requireRole('ADMIN')` on the server.
+
+**Forms:** Zod schema with the same rules as the back-end DTO, plus React Hook Form. In `catch`, call `applyServerError(form, error, 'email')` to show 400 and 409 errors. Pass `loading` to the submit `Button`.
+
+**Tables:** `useQueryFilters()` for filters, `useDebouncedValue()` for search, `<Pagination>` for pages.
+
+**Styling:** design tokens only, such as `bg-primary`, `text-caption`, `text-h2`, `rounded-md`. Tailwind's default colours are switched off. `text-caption` is a colour; the small text sizes are `text-note` and `text-note-s`.
+
+**Toasts:** `import { toast } from 'sonner'`.
+
+**Charts:** Recharts, loaded with `next/dynamic`.
