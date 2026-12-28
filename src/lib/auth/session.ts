@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { forbidden, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { ApiError } from '@/lib/api/envelope';
-import { serverApi } from '@/lib/api/server';
+import { publicApi, serverApi } from '@/lib/api/server';
 import {
   ACCESS_COOKIE,
   REFRESH_COOKIE,
@@ -21,11 +21,30 @@ export async function setSession({ accessToken, refreshToken }: Tokens) {
   store.set(REFRESH_COOKIE, refreshToken, cookieOptions(refreshToken));
 }
 
-/** Signs the user out. Server Actions and route handlers only. */
+/** Forgets the tokens in this browser. Server Actions and route handlers only. */
 export async function clearSession() {
   const store = await cookies();
   store.delete(ACCESS_COOKIE);
   store.delete(REFRESH_COOKIE);
+}
+
+/** Signs the user out: ends the session in the API, then forgets the tokens. */
+export async function endSession() {
+  const refreshToken = (await cookies()).get(REFRESH_COOKIE)?.value;
+  if (refreshToken) {
+    try {
+      await publicApi('/auth/logout', {
+        method: 'POST',
+        body: { refreshToken },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000),
+      });
+    } catch (error) {
+      // The user must be able to sign out here even when the API is down.
+      console.error('Could not end the session in the API', error);
+    }
+  }
+  await clearSession();
 }
 
 /** Returns a usable access token, refreshing it first if needed. Route handlers only. */

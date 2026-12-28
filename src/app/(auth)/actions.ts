@@ -1,6 +1,7 @@
 'use server';
 
 import { ApiError } from '@/lib/api/envelope';
+import { forwardedFor } from '@/lib/api/forwarded';
 import { publicApi } from '@/lib/api/server';
 import { landingPath } from '@/lib/auth/landing';
 import { setSession } from '@/lib/auth/session';
@@ -36,6 +37,7 @@ async function startSession(values: LoginValues): Promise<User> {
   const tokens = await publicApi<Tokens>('/auth/login', {
     method: 'POST',
     body: values,
+    headers: await forwardedFor(),
     cache: 'no-store',
   });
   const user = await publicApi<User>('/users/me', {
@@ -70,6 +72,7 @@ export async function register(
     await publicApi(`/auth/register/${role}`, {
       method: 'POST',
       body: parsed.data,
+      headers: await forwardedFor(),
       cache: 'no-store',
     });
   } catch (error) {

@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server';
+import { forwardedFor } from '@/lib/api/forwarded';
 import { getFreshAccessToken } from '@/lib/auth/session';
 import { API_URL } from '@/lib/auth/tokens';
 
@@ -22,7 +23,7 @@ async function forward(request: NextRequest, { params }: RouteContext<'/api/back
   }
 
   const token = await getFreshAccessToken();
-  const headers = new Headers({ Accept: 'application/json' });
+  const headers = new Headers({ Accept: 'application/json', ...(await forwardedFor()) });
   const contentType = request.headers.get('content-type');
   if (contentType) headers.set('Content-Type', contentType);
   if (token) headers.set('Authorization', `Bearer ${token}`);

@@ -1,4 +1,4 @@
-import { clearSession, getCurrentUser, getFreshAccessToken } from '@/lib/auth/session';
+import { endSession, getCurrentUser, getFreshAccessToken } from '@/lib/auth/session';
 
 const headers = { 'Cache-Control': 'no-store' };
 
@@ -14,6 +14,6 @@ export async function GET() {
 
 /** Sign out. */
 export async function DELETE() {
-  await clearSession();
+  await endSession();
   return new Response(null, { status: 204, headers });
 }
