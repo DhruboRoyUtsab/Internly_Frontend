@@ -17,7 +17,17 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${manrope.variable} ${bricolage.variable}`}>
       <body>
         <SessionProvider>{children}</SessionProvider>
-        <Toaster position="top-right" richColors closeButton />
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            classNames: {
+              toast: 'font-sans! rounded-md! border-line! text-ink! shadow-overlay!',
+              title: 'text-body-s! font-medium!',
+              success: '[&_[data-icon]]:text-success',
+              error: '[&_[data-icon]]:text-danger',
+            },
+          }}
+        />
       </body>
     </html>
   );

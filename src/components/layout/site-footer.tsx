@@ -14,7 +14,7 @@ const columns = [
     title: 'For recruiters',
     links: [
       { label: 'Post an internship', href: '/recruiter/internships/new' },
-      { label: 'Create recruiter account', href: '/register?role=recruiter' },
+      { label: 'Create recruiter account', href: '/register/recruiter' },
     ],
   },
   {

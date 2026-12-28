@@ -64,10 +64,16 @@ export function Input({
   error,
   hint,
   icon: Icon,
+  invalid = false,
   type = 'text',
   className,
   ...props
-}: ComponentProps<'input'> & FieldProps & { icon?: LucideIcon }) {
+}: ComponentProps<'input'> &
+  FieldProps & {
+    icon?: LucideIcon;
+    /** Turns the field red without a message of its own, e.g. when an alert explains it. */
+    invalid?: boolean;
+  }) {
   const id = useId();
   const [revealed, setRevealed] = useState(false);
   const isPassword = type === 'password';
@@ -83,9 +89,16 @@ export function Input({
         )}
         <input
           type={isPassword && revealed ? 'text' : type}
-          className={cn(box, 'h-12 px-4', Icon && 'pl-[46px]', isPassword && 'pr-12', className)}
+          className={cn(
+            box,
+            'h-12 px-4 read-only:border-line read-only:bg-page read-only:text-caption',
+            Icon && 'pl-[46px]',
+            isPassword && 'pr-12',
+            className,
+          )}
           {...props}
           {...describe(id, { error, hint })}
+          aria-invalid={error || invalid ? true : undefined}
         />
         {isPassword && (
           <button
