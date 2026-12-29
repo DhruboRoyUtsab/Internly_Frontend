@@ -11,7 +11,7 @@ describe('landingPath', () => {
   it('sends each role to its own start page', () => {
     expect(landingPath('STUDENT')).toBe('/student/profile');
     expect(landingPath('RECRUITER', null)).toBe('/recruiter/internships');
-    expect(landingPath('ADMIN', '')).toBe('/admin/users');
+    expect(landingPath('ADMIN', '')).toBe('/admin');
   });
 
   it('returns to the page the user asked for', () => {

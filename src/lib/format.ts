@@ -20,6 +20,22 @@ export function formatDateTime(iso: string): string {
   return `${formatShortDate(iso)}, ${time.format(new Date(iso)).replace(/\s/g, ' ')}`;
 }
 
+const monthFormats = (['short', 'long'] as const).map(
+  (month) =>
+    new Intl.DateTimeFormat('en-US', {
+      month,
+      timeZone: 'UTC',
+      ...(month === 'long' && { year: 'numeric' }),
+    }),
+);
+
+/** "2026-11" as a chart needs it: `label` "Nov", `name` "November 2026". */
+export function formatMonth(month: string): { label: string; name: string } {
+  const date = new Date(`${month}-01T00:00:00Z`);
+  const [label, name] = monthFormats.map((format) => format.format(date));
+  return { label, name };
+}
+
 /** "340 KB" or "1.2 MB" */
 export function formatBytes(bytes: number): string {
   const kilobytes = bytes / 1024;

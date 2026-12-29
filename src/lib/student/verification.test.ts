@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatBytes, formatDateTime } from '@/lib/format';
+import { formatBytes, formatDateTime, formatMonth } from '@/lib/format';
 import { documentSchema } from '@/lib/validation/document';
 import type { Verification } from './types';
 import { documentLink, requestSteps, submittedAt } from './verification';
@@ -105,4 +105,5 @@ it('formats sizes and times', () => {
     '1.2 MB',
   ]);
   expect(formatDateTime('2026-11-20T18:05:00Z')).toBe('21 Nov 2026, 12:05 AM');
+  expect(formatMonth('2026-01')).toEqual({ label: 'Jan', name: 'January 2026' });
 });
