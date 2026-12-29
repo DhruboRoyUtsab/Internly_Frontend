@@ -27,15 +27,29 @@ export function isExpired(token: string | undefined, now = Date.now()): boolean 
   return exp === null || exp * 1000 - now < 30_000;
 }
 
-export function cookieOptions(token: string) {
+const DAY = 24 * 60 * 60 * 1000;
+
+function cookieOptions(token: string, keepFor = 0) {
   const exp = tokenExpiry(token);
   return {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
     path: '/',
-    ...(exp !== null && { expires: new Date(exp * 1000) }),
+    ...(exp !== null && { expires: new Date(exp * 1000 + keepFor) }),
   } as const;
+}
+
+/**
+ * Both cookies, as arguments for `cookies.set()`. The refresh cookie outlives its token
+ * by 30 days: the API refuses the old token, which tells a returning user apart from a
+ * guest, so they see that their session has ended.
+ */
+export function sessionCookies({ accessToken, refreshToken }: Tokens) {
+  return [
+    [ACCESS_COOKIE, accessToken, cookieOptions(accessToken)],
+    [REFRESH_COOKIE, refreshToken, cookieOptions(refreshToken, 30 * DAY)],
+  ] as const;
 }
 
 /**

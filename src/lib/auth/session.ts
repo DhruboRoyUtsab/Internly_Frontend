@@ -7,18 +7,17 @@ import { publicApi, serverApi } from '@/lib/api/server';
 import {
   ACCESS_COOKIE,
   REFRESH_COOKIE,
-  cookieOptions,
   isExpired,
   refreshTokens,
+  sessionCookies,
   type Tokens,
 } from './tokens';
 import type { Role, User } from './types';
 
 /** Stores the tokens after login. Server Actions and route handlers only. */
-export async function setSession({ accessToken, refreshToken }: Tokens) {
+export async function setSession(tokens: Tokens) {
   const store = await cookies();
-  store.set(ACCESS_COOKIE, accessToken, cookieOptions(accessToken));
-  store.set(REFRESH_COOKIE, refreshToken, cookieOptions(refreshToken));
+  for (const cookie of sessionCookies(tokens)) store.set(...cookie);
 }
 
 /** Forgets the tokens in this browser. Server Actions and route handlers only. */
@@ -77,7 +76,10 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
 });
 
 export async function requireUser(): Promise<User> {
-  return (await getCurrentUser()) ?? redirect('/login');
+  const user = await getCurrentUser();
+  if (user) return user;
+  // A token the API refused before its time: the session was ended somewhere else.
+  redirect((await cookies()).has(ACCESS_COOKIE) ? '/session-ended' : '/login');
 }
 
 /** Guards a page or layout. Guests go to /login; other roles see the 403 page. */
