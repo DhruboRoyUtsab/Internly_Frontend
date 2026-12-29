@@ -2,17 +2,18 @@ import { NextResponse, type NextRequest } from 'next/server';
 import {
   ACCESS_COOKIE,
   REFRESH_COOKIE,
-  cookieOptions,
   isExpired,
   refreshTokens,
+  sessionCookies,
 } from '@/lib/auth/tokens';
 
 const PROTECTED = /^\/(student|recruiter|admin|account)(\/|$)/;
 
 /**
  * Refreshes an expired access token before a page renders (Server Components cannot
- * set cookies) and sends guests to /login. Roles are checked by requireRole(), since
- * the token does not contain the role.
+ * set cookies). Sends guests to /login, and people whose session ran out to
+ * /session-ended. Roles are checked by requireRole(), since the token does not contain
+ * the role.
  */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -27,19 +28,19 @@ export async function proxy(request: NextRequest) {
     request.cookies.set(ACCESS_COOKIE, result.accessToken);
     request.cookies.set(REFRESH_COOKIE, result.refreshToken);
     const response = NextResponse.next({ request });
-    response.cookies.set(ACCESS_COOKIE, result.accessToken, cookieOptions(result.accessToken));
-    response.cookies.set(REFRESH_COOKIE, result.refreshToken, cookieOptions(result.refreshToken));
+    for (const cookie of sessionCookies(result)) response.cookies.set(...cookie);
     return response;
   }
 
-  const signedOut = result === 'rejected' || (!refresh && !request.cookies.has(ACCESS_COOKIE));
+  const ended = result === 'rejected';
+  const guest = !refresh && !request.cookies.has(ACCESS_COOKIE);
   let response = NextResponse.next();
-  if (signedOut && PROTECTED.test(pathname)) {
-    const login = new URL('/login', request.url);
-    login.searchParams.set('next', pathname + search);
-    response = NextResponse.redirect(login);
+  if ((ended || guest) && PROTECTED.test(pathname)) {
+    const target = new URL(ended ? '/session-ended' : '/login', request.url);
+    target.searchParams.set('next', pathname + search);
+    response = NextResponse.redirect(target);
   }
-  if (result === 'rejected') {
+  if (ended) {
     response.cookies.delete(ACCESS_COOKIE);
     response.cookies.delete(REFRESH_COOKIE);
   }
