@@ -11,6 +11,8 @@ export interface InternshipSummary {
   workMode: WorkMode;
   duration: string | null;
   deadline: string;
+  status: 'ACTIVE' | 'INACTIVE';
+  visibility: 'STANDARD' | 'PREMIUM_EXCLUSIVE';
 }
 
 /** `internship` in `GET /public/internships/:id`. `isLocked` is false for Premium students. */

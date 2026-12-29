@@ -1,17 +1,7 @@
 import 'server-only';
-import { ApiError, type PageMeta } from '@/lib/api/envelope';
+import { getList, getOwnList, orNull, type ListQuery as PageQuery } from '@/lib/api/lists';
 import { serverApi } from '@/lib/api/server';
 import type { Application, PublicInternship, ReceivedApplication, StatusChange } from './types';
-
-/** Null when it does not exist, is not the user's, or the id in the URL is not an id. */
-async function orNull<T>(request: Promise<T>): Promise<T | null> {
-  try {
-    return await request;
-  } catch (error) {
-    if (error instanceof ApiError && [400, 403, 404].includes(error.status)) return null;
-    throw error;
-  }
-}
 
 export async function getInternship(id: string): Promise<PublicInternship | null> {
   const result = await orNull(
@@ -20,30 +10,17 @@ export async function getInternship(id: string): Promise<PublicInternship | null
   return result && result.internship;
 }
 
-interface ListQuery {
-  page: number;
-  limit: number;
-  status?: string;
-}
+type ListQuery = PageQuery & { status: string };
 
-async function list<T>(path: `/${string}`, query: ListQuery) {
-  const params = new URLSearchParams({ page: String(query.page), limit: String(query.limit) });
-  if (query.status) params.set('status', query.status);
-  const result = await orNull(serverApi<{ items: T[] } & PageMeta>(`${path}?${params}`));
-  if (!result) return null;
-  const { items, ...meta } = result;
-  return { items, meta };
-}
-
-export async function listMyApplications(query: ListQuery) {
-  // Null (403): an admin deleted the student's profile, and the applications belong to it.
-  const none = { page: 1, limit: query.limit, total: 0, totalPages: 0 };
-  return (await list<Application>('/applications/me', query)) ?? { items: [], meta: none };
-}
+export const listMyApplications = (query: ListQuery) =>
+  getOwnList<Application>('/applications/me', query);
 
 /** Null unless the internship is the recruiter's own. */
 export const listApplicants = (internshipId: string, query: ListQuery) =>
-  list<ReceivedApplication>(`/internships/${encodeURIComponent(internshipId)}/applications`, query);
+  getList<ReceivedApplication>(
+    `/internships/${encodeURIComponent(internshipId)}/applications`,
+    query,
+  );
 
 /** For recruiters. Unlike the public one, this also finds closed internships. */
 export const getOwnInternship = (id: string) =>
@@ -63,7 +40,7 @@ export async function getApplication(id: string) {
 // API still refuses a second application or save with 409.
 
 export async function findMyApplication(internshipId: string): Promise<Application | undefined> {
-  const { items } = await listMyApplications({ page: 1, limit: 100 });
+  const { items } = await listMyApplications({ page: 1, limit: 100, status: '' });
   return items.find((application) => application.internshipId === internshipId);
 }
 

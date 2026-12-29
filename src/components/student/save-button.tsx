@@ -6,14 +6,21 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api/client';
 import { ApiError } from '@/lib/api/envelope';
+import { cn } from '@/lib/cn';
 
 /** Saves an internship for later, or removes it from the saved ones. */
 export function SaveButton({
   internshipId,
   initialSaved,
+  icon = false,
+  name = 'this internship',
 }: {
   internshipId: string;
   initialSaved: boolean;
+  /** Only the bookmark, for cards. */
+  icon?: boolean;
+  /** Tells screen readers which card the bookmark belongs to. */
+  name?: string;
 }) {
   const [saved, setSaved] = useState(initialSaved);
   const [pending, setPending] = useState(false);
@@ -35,6 +42,21 @@ export function SaveButton({
     setPending(false);
     toast.success(saved ? 'Removed from saved internships' : 'Internship saved');
   };
+
+  if (icon) {
+    return (
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label={`Save ${name}`}
+        aria-pressed={saved}
+        disabled={pending}
+        onClick={toggle}
+      >
+        <Bookmark aria-hidden className={cn(saved && 'fill-current')} />
+      </Button>
+    );
+  }
 
   return (
     <Button variant="secondary" loading={pending} onClick={toggle}>

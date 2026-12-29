@@ -105,7 +105,7 @@ export function applicantName({ studentProfile }: Pick<ReceivedApplication, 'stu
   return studentProfile?.user?.fullName ?? 'Deleted student';
 }
 
-const workModes = { ONSITE: 'On-site', REMOTE: 'Remote', HYBRID: 'Hybrid' };
+export const workModes = { ONSITE: 'On-site', REMOTE: 'Remote', HYBRID: 'Hybrid' };
 
 /** "Hybrid, Dhaka" */
 export function workplace({
