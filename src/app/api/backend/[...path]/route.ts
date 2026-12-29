@@ -45,7 +45,11 @@ async function forward(request: NextRequest, { params }: RouteContext<'/api/back
     return failure(502, 'The server cannot be reached. Please try again.');
   }
 
-  const responseHeaders = new Headers({ 'Cache-Control': 'no-store' });
+  const responseHeaders = new Headers({
+    'Cache-Control': 'no-store',
+    // Uploaded files are served from here, so browsers must not guess their type.
+    'X-Content-Type-Options': 'nosniff',
+  });
   for (const name of ['content-type', 'content-disposition']) {
     const value = response.headers.get(name);
     if (value) responseHeaders.set(name, value);
