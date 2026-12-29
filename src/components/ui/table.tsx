@@ -1,14 +1,24 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/cn';
 import type { PageMeta } from '@/lib/api/envelope';
 import { buttonStyles } from './button';
 
 /** Scrolls sideways on small screens instead of breaking the page. */
-export function Table({ className, ...props }: ComponentProps<'table'>) {
+export function Table({
+  className,
+  footer,
+  ...props
+}: ComponentProps<'table'> & {
+  /** Usually <Pagination>. Stays in place while the table scrolls. */
+  footer?: ReactNode;
+}) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-line bg-surface shadow-card">
-      <table className={cn('w-full text-left text-body-s', className)} {...props} />
+    <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-card">
+      <div className="overflow-x-auto">
+        <table className={cn('w-full text-left text-body-s', className)} {...props} />
+      </div>
+      {footer && <div className="border-t border-line px-6 empty:hidden">{footer}</div>}
     </div>
   );
 }
@@ -69,10 +79,12 @@ export function Pagination({
       </p>
       {totalPages > 1 && (
         <div className="flex items-center gap-2">
-          {page > 1 && (
+          {page > 1 ? (
             <Link href={href(page - 1)} className={step}>
               Previous
             </Link>
+          ) : (
+            <span className={cn(step, 'pointer-events-none opacity-50')}>Previous</span>
           )}
           {pageNumbers(page, totalPages).map((n, index) =>
             n === null ? (
@@ -95,10 +107,12 @@ export function Pagination({
               </Link>
             ),
           )}
-          {page < totalPages && (
+          {page < totalPages ? (
             <Link href={href(page + 1)} className={step}>
               Next
             </Link>
+          ) : (
+            <span className={cn(step, 'pointer-events-none opacity-50')}>Next</span>
           )}
         </div>
       )}

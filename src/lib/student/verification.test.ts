@@ -38,6 +38,7 @@ describe('documentSchema', () => {
 
 const request: Verification = {
   id: 'v1',
+  userId: 'u1',
   status: 'PENDING',
   adminNote: null,
   createdAt: '2026-11-20T04:15:00Z',

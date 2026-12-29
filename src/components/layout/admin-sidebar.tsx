@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { Avatar, Badge } from '@/components/ui/display';
@@ -12,7 +12,7 @@ import { NavLink } from './nav-link';
 import { SignOutButton } from './sign-out-button';
 
 /** Sidebar on desktop; a top bar with a menu button on smaller screens. */
-export function AdminSidebar({ user }: { user: User }) {
+export function AdminSidebar({ user, pending }: { user: User; pending: ReactNode }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -41,7 +41,13 @@ export function AdminSidebar({ user }: { user: User }) {
       >
         <nav aria-label="Admin" className="flex flex-1 flex-col gap-1">
           {adminNav.map((item) => (
-            <NavLink key={item.href} item={item} variant="side" onClick={close} />
+            <NavLink
+              key={item.href}
+              item={item}
+              variant="side"
+              onClick={close}
+              end={item.href === '/admin/verifications' && pending}
+            />
           ))}
         </nav>
         <hr className="my-2 border-line" />

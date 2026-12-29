@@ -7,19 +7,15 @@ import { useForm, useWatch } from 'react-hook-form';
 import { FormAlert } from '@/components/auth/form-parts';
 import { PasswordRules } from '@/components/auth/password-rules';
 import { Button } from '@/components/ui/button';
-import { Alert, Badge, Card, Detail } from '@/components/ui/display';
+import { Badge, Card, Detail } from '@/components/ui/display';
 import { Input } from '@/components/ui/field';
+import { SuccessAlert } from '@/components/ui/success-alert';
 import { api } from '@/lib/api/client';
 import { ApiError } from '@/lib/api/envelope';
-import type { User } from '@/lib/auth/types';
+import { roleNames, type User } from '@/lib/auth/types';
 import { formatDate } from '@/lib/format';
 import { applyServerError } from '@/lib/forms';
 import { changePasswordSchema, type ChangePasswordValues } from '@/lib/validation/auth';
-
-const roleNames = { STUDENT: 'Student', RECRUITER: 'Recruiter', ADMIN: 'Admin' };
-
-/** On phones the alert sits above the form that was just sent, out of view. */
-const reveal = (node: HTMLElement | null) => node?.scrollIntoView({ block: 'center' });
 
 /** Account details and the change-password form. The same for every role. */
 export function AccountSettings({ user }: { user: User }) {
@@ -27,11 +23,9 @@ export function AccountSettings({ user }: { user: User }) {
   return (
     <>
       {updated && (
-        <div ref={reveal}>
-          <Alert tone="success" title="Password updated">
-            Use your new password the next time you sign in. Your other devices were signed out.
-          </Alert>
-        </div>
+        <SuccessAlert title="Password updated">
+          Use your new password the next time you sign in. Your other devices were signed out.
+        </SuccessAlert>
       )}
       <Card className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
