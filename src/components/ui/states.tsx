@@ -7,6 +7,24 @@ export function Skeleton({ className }: { className?: string }) {
   return <div aria-hidden className={cn('animate-pulse rounded-sm bg-line', className)} />;
 }
 
+/** Loading state for a card of text or a form. */
+export function CardSkeleton({ banner = false }: { banner?: boolean }) {
+  return (
+    <div
+      role="status"
+      className="overflow-hidden rounded-lg border border-line bg-surface shadow-card"
+    >
+      <span className="sr-only">Loading</span>
+      {banner && <Skeleton className="h-24 rounded-none" />}
+      <div className="flex flex-col gap-5 p-4 sm:p-6">
+        <Skeleton className="h-5 w-44 max-w-full" />
+        <Skeleton className="h-3.5 w-1/2" />
+        <Skeleton className="h-3.5 w-2/5" />
+      </div>
+    </div>
+  );
+}
+
 /** Loading state for a table or list. */
 export function ListSkeleton({ rows = 5 }: { rows?: number }) {
   return (

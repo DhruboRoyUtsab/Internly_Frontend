@@ -78,6 +78,12 @@
 }
 
 @layer base {
+  html {
+    /* Where the first heading sits, below the sticky header. Next.js reads this to decide
+       whether a new page is already in view; without it, pages can open part-way down. */
+    scroll-padding-top: 104px;
+  }
+
   body {
     @apply bg-page font-sans text-body text-ink antialiased;
   }

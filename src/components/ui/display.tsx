@@ -14,22 +14,53 @@ export function Card({ className, ...props }: ComponentProps<'section'>) {
 export function PageHeading({
   title,
   description,
+  breadcrumb,
   action,
+  compact = false,
 }: {
   title: string;
   description?: string;
+  breadcrumb?: ReactNode;
   action?: ReactNode;
+  /** The smaller heading of the admin pages. */
+  compact?: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-h1">{title}</h1>
-        {description && <p className="text-body-l text-caption">{description}</p>}
+      <div className={cn('flex flex-col', compact ? 'gap-1' : 'gap-2')}>
+        {breadcrumb}
+        <h1 className={cn('text-h1', !compact && 'lg:text-display')}>{title}</h1>
+        {description && (
+          <p className={cn('text-caption', compact ? 'text-body' : 'text-body-l')}>{description}</p>
+        )}
       </div>
       {action}
     </div>
   );
 }
+
+/** One label and value. Place inside a <dl>. */
+export function Detail({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={cn('flex min-w-0 flex-col gap-1', className)}>
+      <dt className="text-note text-caption">{label}</dt>
+      <dd className="wrap-break-word text-ink">
+        {children || <span className="text-caption">Not added</span>}
+      </dd>
+    </div>
+  );
+}
+
+export const chipStyles =
+  'inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-page px-3 py-2 text-body-s text-ink-2';
 
 const badgeTones = {
   success: 'bg-success-tint text-success',
