@@ -59,6 +59,15 @@ export function Detail({
   );
 }
 
+/** Icon on a tinted square, at the start of a row. */
+export function IconTile({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <span className="grid size-11 shrink-0 place-items-center rounded-md bg-primary-tint text-primary">
+      <Icon aria-hidden className="size-5" />
+    </span>
+  );
+}
+
 export const chipStyles =
   'inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-page px-3 py-2 text-body-s text-ink-2';
 
