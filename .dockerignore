@@ -1,0 +1,14 @@
+# Next.js copies .env files into its output, so they must not reach the build.
+.env
+.env.*
+
+.git
+.github
+.claude
+node_modules
+.next
+coverage
+next-env.d.ts
+*.tsbuildinfo
+*.log
+*.md

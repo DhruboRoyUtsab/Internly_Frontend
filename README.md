@@ -25,6 +25,17 @@ npm run build
 
 `npm run format` formats the code.
 
+## Docker
+
+The backend repository has a `compose.yaml` that starts the database, the API and this app with one command. For this app alone:
+
+```bash
+docker build -t internly-web .
+docker run -p 3001:3001 -e API_URL=http://host.docker.internal:3000/api/v1 internly-web
+```
+
+There is no API while an image or CI builds. A static page that calls `publicApi()` must handle that, or the build fails.
+
 ## Where things go
 
 | Path                                    | What                                                                                                                                                                           |
