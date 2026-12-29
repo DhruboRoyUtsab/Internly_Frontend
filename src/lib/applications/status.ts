@@ -1,0 +1,64 @@
+import { z } from 'zod';
+import type { TimelineStep } from '@/components/ui/timeline';
+import { formatDateTime } from '@/lib/format';
+import type { Application, ApplicationStatus, InternshipSummary, StatusChange } from './types';
+
+export const applicationBadges = {
+  APPLIED: { tone: 'info', label: 'Applied' },
+  UNDER_REVIEW: { tone: 'warning', label: 'Under review' },
+  SHORTLISTED: { tone: 'primary', label: 'Shortlisted' },
+  OFFERED: { tone: 'success', label: 'Offered' },
+  REJECTED: { tone: 'danger', label: 'Rejected' },
+} as const;
+
+const statuses = Object.keys(applicationBadges) as ApplicationStatus[];
+
+export const statusTabs = [
+  { value: '', label: 'All' },
+  ...statuses.map((value) => ({ value, label: applicationBadges[value].label })),
+];
+
+// From the URL, which anyone can edit. Anything unusable falls back to "no filter".
+export const applicationFilters = z.object({
+  status: z.enum(['', ...statuses]).catch(''),
+  page: z.coerce.number().int().min(1).max(100_000).catch(1),
+});
+
+const isDecided = (status: ApplicationStatus) => status === 'OFFERED' || status === 'REJECTED';
+
+/** The "Status history" steps. */
+export function historySteps(
+  { status, appliedAt }: Pick<Application, 'status' | 'appliedAt'>,
+  history: StatusChange[],
+): TimelineStep[] {
+  const steps: TimelineStep[] = history.map(({ toStatus, note, createdAt }) => ({
+    state: toStatus === 'REJECTED' ? 'rejected' : 'done',
+    title: applicationBadges[toStatus].label,
+    text: formatDateTime(createdAt) + (note ? `. Note: ${note}` : ''),
+  }));
+  // Applications from before the history was saved have none.
+  if (steps.length === 0) {
+    steps.push({ state: 'done', title: 'Applied', text: formatDateTime(appliedAt) });
+    if (status !== 'APPLIED') {
+      steps.push({
+        state: status === 'REJECTED' ? 'rejected' : 'done',
+        title: applicationBadges[status].label,
+        text: 'The date was not recorded.',
+      });
+    }
+  }
+  if (!isDecided(status)) {
+    steps.push({ state: 'upcoming', title: 'Decision', text: 'You will see the result here.' });
+  }
+  return steps;
+}
+
+const workModes = { ONSITE: 'On-site', REMOTE: 'Remote', HYBRID: 'Hybrid' };
+
+/** "Hybrid, Dhaka" */
+export function workplace({
+  workMode,
+  location,
+}: Pick<InternshipSummary, 'workMode' | 'location'>): string {
+  return [workModes[workMode], location].filter(Boolean).join(', ');
+}
