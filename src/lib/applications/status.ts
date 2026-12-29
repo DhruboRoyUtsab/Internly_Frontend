@@ -94,8 +94,8 @@ export function nextStatuses(status: ApplicationStatus) {
 export function changeTitle(status: ApplicationStatus, name: string): string {
   return {
     APPLIED: `${name} applied`,
-    UNDER_REVIEW: `${name} is under review`,
-    SHORTLISTED: `${name} was shortlisted`,
+    UNDER_REVIEW: `${name} is now under review`,
+    SHORTLISTED: `${name} is now shortlisted`,
     OFFERED: `Offer sent to ${name}`,
     REJECTED: `${name} was rejected`,
   }[status];

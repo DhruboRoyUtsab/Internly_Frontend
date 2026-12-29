@@ -30,6 +30,16 @@ export async function getList<T>(
   return { items, meta };
 }
 
+/** Every item, for totals. Loads the pages after the first one at the same time. */
+export async function getAllOwn<T>(path: `/${string}`): Promise<T[]> {
+  const load = (page: number) => getOwnList<T>(path, { page, limit: 100 });
+  const { items, meta } = await load(1);
+  const rest = Array.from({ length: Math.max(0, meta.totalPages - 1) }, (_, index) =>
+    load(index + 2),
+  );
+  return [items, ...(await Promise.all(rest)).map((list) => list.items)].flat();
+}
+
 /**
  * For lists that belong to the student's profile. The API answers 403 once an admin
  * deleted the profile; there is nothing to list then.

@@ -70,7 +70,7 @@ async function Internships({ page }: { page: number }) {
           </Link>
         }
       >
-        Save an internship to keep it here.
+        Tap the bookmark on any internship to keep it here.
       </EmptyState>
     );
   }

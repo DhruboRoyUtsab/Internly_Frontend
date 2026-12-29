@@ -1,5 +1,11 @@
 import 'server-only';
-import { getList, getOwnList, orNull, type ListQuery as PageQuery } from '@/lib/api/lists';
+import {
+  getAllOwn,
+  getList,
+  getOwnList,
+  orNull,
+  type ListQuery as PageQuery,
+} from '@/lib/api/lists';
 import { serverApi } from '@/lib/api/server';
 import type { Application, PublicInternship, ReceivedApplication, StatusChange } from './types';
 
@@ -14,6 +20,8 @@ type ListQuery = PageQuery & { status: string };
 
 export const listMyApplications = (query: ListQuery) =>
   getOwnList<Application>('/applications/me', query);
+
+export const listAllMyApplications = () => getAllOwn<Application>('/applications/me');
 
 /** Null unless the internship is the recruiter's own. */
 export const listApplicants = (internshipId: string, query: ListQuery) =>

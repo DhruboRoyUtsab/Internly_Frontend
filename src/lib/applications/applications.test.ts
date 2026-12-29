@@ -184,7 +184,7 @@ describe('changing the status', () => {
 
   it('confirms the change', () => {
     expect(changeTitle('OFFERED', 'Sam')).toBe('Offer sent to Sam');
-    expect(changeTitle('SHORTLISTED', 'Sam')).toBe('Sam was shortlisted');
+    expect(changeTitle('SHORTLISTED', 'Sam')).toBe('Sam is now shortlisted');
   });
 });
 

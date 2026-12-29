@@ -20,7 +20,7 @@ export function NavLink({
   end?: ReactNode;
 }) {
   const pathname = usePathname();
-  const isRoot = href === '/' || href === '/admin';
+  const isRoot = ['/', '/admin', '/student'].includes(href);
   const active = pathname === href || (!isRoot && pathname.startsWith(`${href}/`));
 
   return (
