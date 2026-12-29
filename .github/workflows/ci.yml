@@ -32,3 +32,32 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  docker:
+    name: Docker image starts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker build --tag internly-web .
+      - run: docker run --detach --name web --publish 3001:3001 internly-web
+      - name: It becomes healthy
+        run: |
+          for _ in $(seq 30); do
+            test "$(docker inspect --format '{{.State.Health.Status}}' web)" = healthy && exit 0
+            sleep 2
+          done
+          docker logs web
+          exit 1
+      - name: Pages and styles load
+        run: |
+          page=$(curl --fail --silent --show-error http://localhost:3001/login)
+          style=$(echo "$page" | grep --only-matching --max-count 1 '/_next/static/[^"]*\.css' | head -1)
+          test -n "$style"
+          curl --fail --silent --show-error --output /dev/null "http://localhost:3001$style"
+      - name: No root, and no secrets in the image
+        run: |
+          test "$(docker exec web id -u)" = 1000
+          docker exec web sh -c '! ls -a | grep -q "^\.env"'
