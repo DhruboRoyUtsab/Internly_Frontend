@@ -48,6 +48,16 @@ export const emailSchema = z.object({ email });
 export const verifyEmailSchema = z.object({ token: token('token') });
 export const resetPasswordSchema = z.object({ token: token('reset token'), password: newPassword });
 
+export const changePasswordSchema = z.object({
+  currentPassword: z
+    .string()
+    .min(1, 'Enter your current password.')
+    // The API answers 400 to anything shorter, and no account has such a password.
+    .refine((value) => value === '' || value.length >= 8, 'This password is not correct.'),
+  newPassword,
+});
+
+export type ChangePasswordValues = z.infer<typeof changePasswordSchema>;
 export type LoginValues = z.infer<typeof loginSchema>;
 export type RegisterValues = z.infer<typeof registerSchema>;
 export type EmailValues = z.infer<typeof emailSchema>;

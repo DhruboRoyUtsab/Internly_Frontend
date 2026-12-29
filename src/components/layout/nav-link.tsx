@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
 import type { NavItem } from '@/config/navigation';
 import { cn } from '@/lib/cn';
 
@@ -10,10 +11,13 @@ export function NavLink({
   item: { label, href, icon: Icon },
   variant = 'pill',
   onClick,
+  end,
 }: {
   item: NavItem;
   variant?: 'pill' | 'side';
   onClick?: () => void;
+  /** Shown at the right edge, e.g. a count. */
+  end?: ReactNode;
 }) {
   const pathname = usePathname();
   const isRoot = href === '/' || href === '/admin';
@@ -37,6 +41,7 @@ export function NavLink({
         />
       )}
       {label}
+      {end && <span className="ml-auto">{end}</span>}
     </Link>
   );
 }

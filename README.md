@@ -74,4 +74,4 @@ The tokens are in httpOnly cookies, so browser code cannot read them. Browser ca
 
 **Toasts:** `import { toast } from 'sonner'`.
 
-**Charts:** Recharts, loaded with `next/dynamic`.
+**Charts:** `ColumnChart`, `TrendChart` and `DonutChart` from `@/components/charts`, inside a `<ChartCard>`. They load Recharts with `next/dynamic`. Give each card its own `<Suspense fallback={<ChartCardSkeleton />}>`; `src/app/admin/page.tsx` shows how.

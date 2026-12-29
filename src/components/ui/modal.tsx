@@ -63,7 +63,17 @@ export function Modal({ open, onClose, title, children, footer, variant = 'dialo
           </button>
         </div>
         <div className="flex-1">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-3">{footer}</div>}
+        {footer && (
+          <div
+            className={cn(
+              'flex flex-wrap justify-end gap-3',
+              variant === 'drawer' &&
+                'sticky -bottom-6 -mx-6 -mb-6 border-t border-line bg-surface p-6',
+            )}
+          >
+            {footer}
+          </div>
+        )}
       </div>
     </dialog>
   );

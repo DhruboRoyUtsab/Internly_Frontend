@@ -1,5 +1,7 @@
 export type Role = 'STUDENT' | 'RECRUITER' | 'ADMIN';
 
+export const roleNames = { STUDENT: 'Student', RECRUITER: 'Recruiter', ADMIN: 'Admin' };
+
 /** `GET /users/me` */
 export interface User {
   id: string;

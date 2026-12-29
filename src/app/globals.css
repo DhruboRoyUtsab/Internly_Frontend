@@ -26,6 +26,10 @@
   --color-info-tint: #e1ecf8;
   --color-warning: #c2410c;
   --color-warning-tint: #fdeadb;
+  /* Charts, always in this order. Checked together for colour blindness. */
+  --color-chart-1: #0d9488;
+  --color-chart-2: #e2622f;
+  --color-chart-3: #6d4fc4;
   --color-on-dark-tile: rgb(255 255 255 / 0.1);
   --color-on-dark-line: rgb(255 255 255 / 0.16);
 
@@ -78,6 +82,12 @@
 }
 
 @layer base {
+  html {
+    /* Where the first heading sits, below the sticky header. Next.js reads this to decide
+       whether a new page is already in view; without it, pages can open part-way down. */
+    scroll-padding-top: 104px;
+  }
+
   body {
     @apply bg-page font-sans text-body text-ink antialiased;
   }

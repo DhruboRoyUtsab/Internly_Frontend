@@ -3,7 +3,7 @@ import type { Role } from './types';
 const home: Record<Role, string> = {
   STUDENT: '/student/profile',
   RECRUITER: '/recruiter/internships',
-  ADMIN: '/admin/users',
+  ADMIN: '/admin',
 };
 
 const area = /^\/(student|recruiter|admin)(\/|$)/;

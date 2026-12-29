@@ -8,7 +8,7 @@ import {
   FileText,
   GraduationCap,
   RefreshCw,
-  Settings,
+  Settings2,
   Sparkles,
   User,
   Users,
@@ -42,7 +42,7 @@ export const studentMenu: NavItem[] = [
   { label: 'Verification', href: '/student/verification', icon: CircleCheck },
   { label: 'Alert preferences', href: '/student/alerts', icon: Bell },
   { label: 'Subscription', href: '/student/subscription', icon: Sparkles },
-  { label: 'Account settings', href: '/account', icon: Settings },
+  { label: 'Account settings', href: '/account', icon: Settings2 },
 ];
 
 export const recruiterNav: NavItem[] = [
@@ -52,7 +52,7 @@ export const recruiterNav: NavItem[] = [
 
 export const recruiterMenu: NavItem[] = [
   { label: 'My profile', href: '/recruiter/profile', icon: User },
-  { label: 'Account settings', href: '/account', icon: Settings },
+  { label: 'Account settings', href: '/account', icon: Settings2 },
 ];
 
 export const adminNav: NavItem[] = [

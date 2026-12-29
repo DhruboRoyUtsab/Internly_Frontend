@@ -4,7 +4,7 @@ import { useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { ChevronDown, Eye, EyeOff, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-interface FieldProps {
+export interface FieldProps {
   label: string;
   /** Hides the label visually, e.g. for a search box. Screen readers still get it. */
   hideLabel?: boolean;
@@ -19,7 +19,8 @@ const box =
   'aria-invalid:border-danger aria-invalid:outline-1 aria-invalid:outline-offset-0 aria-invalid:outline-danger ' +
   'disabled:border-line disabled:bg-page disabled:text-caption';
 
-function Wrapper({
+/** Label, control and note. For building new kinds of field; see tag-input.tsx. */
+export function FieldWrapper({
   id,
   label,
   hideLabel,
@@ -49,7 +50,8 @@ function Wrapper({
   );
 }
 
-function describe(id: string, { error, hint }: Pick<FieldProps, 'error' | 'hint'>) {
+/** Attributes that tie the control to its label and note. */
+export function describeField(id: string, { error, hint }: Pick<FieldProps, 'error' | 'hint'>) {
   return {
     id,
     'aria-invalid': error ? true : undefined,
@@ -79,7 +81,7 @@ export function Input({
   const isPassword = type === 'password';
 
   return (
-    <Wrapper {...{ id, label, hideLabel, error, hint }}>
+    <FieldWrapper {...{ id, label, hideLabel, error, hint }}>
       <div className="relative">
         {Icon && (
           <Icon
@@ -97,7 +99,7 @@ export function Input({
             className,
           )}
           {...props}
-          {...describe(id, { error, hint })}
+          {...describeField(id, { error, hint })}
           aria-invalid={error || invalid ? true : undefined}
         />
         {isPassword && (
@@ -111,7 +113,7 @@ export function Input({
           </button>
         )}
       </div>
-    </Wrapper>
+    </FieldWrapper>
   );
 }
 
@@ -125,14 +127,14 @@ export function Textarea({
 }: ComponentProps<'textarea'> & FieldProps) {
   const id = useId();
   return (
-    <Wrapper {...{ id, label, hideLabel, error, hint }}>
+    <FieldWrapper {...{ id, label, hideLabel, error, hint }}>
       <textarea
         rows={4}
         className={cn(box, 'px-4 py-3', className)}
         {...props}
-        {...describe(id, { error, hint })}
+        {...describeField(id, { error, hint })}
       />
-    </Wrapper>
+    </FieldWrapper>
   );
 }
 
@@ -141,18 +143,25 @@ export function Select({
   hideLabel,
   error,
   hint,
+  icon: Icon,
   className,
   children,
   ...props
-}: ComponentProps<'select'> & FieldProps) {
+}: ComponentProps<'select'> & FieldProps & { icon?: LucideIcon }) {
   const id = useId();
   return (
-    <Wrapper {...{ id, label, hideLabel, error, hint }}>
+    <FieldWrapper {...{ id, label, hideLabel, error, hint }}>
       <div className="relative">
+        {Icon && (
+          <Icon
+            aria-hidden
+            className="pointer-events-none absolute top-[15px] left-4 size-[18px] text-caption"
+          />
+        )}
         <select
-          className={cn(box, 'h-12 appearance-none pr-10 pl-4', className)}
+          className={cn(box, 'h-12 appearance-none pr-10 pl-4', Icon && 'pl-[46px]', className)}
           {...props}
-          {...describe(id, { error, hint })}
+          {...describeField(id, { error, hint })}
         >
           {children}
         </select>
@@ -161,6 +170,6 @@ export function Select({
           className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-caption"
         />
       </div>
-    </Wrapper>
+    </FieldWrapper>
   );
 }
