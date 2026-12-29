@@ -155,6 +155,8 @@ function ViewLink({
   /** Fills the card on small screens. */
   wide?: boolean;
 }) {
+  // The API has no details for these.
+  if (!application.internship) return null;
   return (
     <Link
       href={`${PATH}/${application.id}`}

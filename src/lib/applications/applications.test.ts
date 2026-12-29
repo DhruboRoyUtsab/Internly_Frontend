@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { ApiError } from '@/lib/api/envelope';
-import { applicationSchema } from '@/lib/validation/application';
+import { applicationSchema, statusSchema } from '@/lib/validation/application';
 import { applyBlock, sendProblem, verifySteps } from './apply';
-import { applicationFilters, historySteps, statusTabs, workplace } from './status';
+import {
+  applicationFilters,
+  changeTitle,
+  historySteps,
+  nextStatuses,
+  statusTabs,
+  workplace,
+} from './status';
 import type { ApplicationStatus, StatusChange } from './types';
 
 const MB = 1024 * 1024;
@@ -142,9 +149,42 @@ describe('historySteps', () => {
     expect(last('REJECTED')).toEqual(['rejected', 'Rejected']);
   });
 
+  it('shows recruiters where the application is now', () => {
+    const states = (status: ApplicationStatus) =>
+      historySteps({ status, appliedAt: at }, [change('APPLIED'), change(status)], 'recruiter').map(
+        (step) => step.state,
+      );
+    expect(states('UNDER_REVIEW')).toEqual(['done', 'current']);
+    expect(states('OFFERED')).toEqual(['done', 'done']);
+  });
+
   it('works without a saved history', () => {
     expect(steps('APPLIED', []).map(([, title]) => title)).toEqual(['Applied', 'Decision']);
     expect(steps('REJECTED', []).map(([, title]) => title)).toEqual(['Applied', 'Rejected']);
+  });
+});
+
+describe('changing the status', () => {
+  it('offers only the steps the API accepts', () => {
+    const next = (status: ApplicationStatus) => nextStatuses(status).map((option) => option.value);
+    expect(next('APPLIED')).toEqual(['UNDER_REVIEW', 'REJECTED']);
+    expect(next('UNDER_REVIEW')).toEqual(['SHORTLISTED', 'REJECTED']);
+    expect(next('SHORTLISTED')).toEqual(['OFFERED', 'REJECTED']);
+    expect([...next('OFFERED'), ...next('REJECTED')]).toEqual([]);
+  });
+
+  it('limits the note like the API', () => {
+    const valid = (note: string) => statusSchema.safeParse({ status: 'OFFERED', note }).success;
+    expect([valid(''), valid('a'.repeat(500)), valid('a'.repeat(501))]).toEqual([
+      true,
+      true,
+      false,
+    ]);
+  });
+
+  it('confirms the change', () => {
+    expect(changeTitle('OFFERED', 'Sam')).toBe('Offer sent to Sam');
+    expect(changeTitle('SHORTLISTED', 'Sam')).toBe('Sam was shortlisted');
   });
 });
 

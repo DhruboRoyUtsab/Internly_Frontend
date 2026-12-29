@@ -19,4 +19,11 @@ export const applicationSchema = z.object({
     .nullable(),
 });
 
+/** Same limit as update-application-status.dto.ts. */
+export const statusSchema = z.object({
+  status: z.enum(['UNDER_REVIEW', 'SHORTLISTED', 'OFFERED', 'REJECTED']),
+  note: z.string().trim().max(500, 'Use 500 characters or fewer.'),
+});
+
+export type StatusValues = z.infer<typeof statusSchema>;
 export type ApplicationValues = z.infer<typeof applicationSchema>;
