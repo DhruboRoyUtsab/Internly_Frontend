@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Lock, Sparkles } from 'lucide-react';
 import { CompanyTile } from '@/components/internships/internship-card';
+import { RecruiterPhoto } from '@/components/recruiter/recruiter-photo';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { buttonStyles } from '@/components/ui/button';
-import { Alert, Avatar, Badge, Card, chipStyles, Detail } from '@/components/ui/display';
+import { Alert, Badge, Card, chipStyles, Detail } from '@/components/ui/display';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
 import { isClosed, workModeNames } from '@/lib/internships/format';
@@ -185,8 +186,7 @@ function Full({ internship: { description, skills, recruiter } }: { internship: 
         <Card className="flex flex-col gap-5">
           <h2 className="text-h3">Recruiter</h2>
           <div className="flex items-center gap-4">
-            {/* TODO(image upload): show the recruiter's picture once the API hosts it. */}
-            <Avatar name={recruiter.fullName} size="m" />
+            <RecruiterPhoto name={recruiter.fullName} url={recruiter.imageUrl} />
             <div className="flex min-w-0 flex-col gap-1">
               <p className="font-semibold">{recruiter.fullName}</p>
               {recruiter.bio && (
