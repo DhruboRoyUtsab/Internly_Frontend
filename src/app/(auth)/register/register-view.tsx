@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Briefcase, GraduationCap } from 'lucide-react';
-import { AuthHeading, AuthShell } from '@/components/auth/auth-shell';
+import { AuthHeading, AuthShell, SignInRow } from '@/components/auth/auth-shell';
 import { cn } from '@/lib/cn';
 import { RegisterForm } from './register-form';
 
@@ -13,7 +13,7 @@ const roles = [
 export function RegisterView({ role }: { role: 'student' | 'recruiter' }) {
   const isStudent = role === 'student';
   return (
-    <AuthShell top={{ text: 'Already have an account?', label: 'Sign in', href: '/login' }}>
+    <AuthShell panel={role}>
       <nav
         aria-label="Account type"
         className="flex gap-1 rounded-lg border border-line bg-page p-1 text-body-s font-semibold"
@@ -46,6 +46,7 @@ export function RegisterView({ role }: { role: 'student' | 'recruiter' }) {
           : 'Post internships and review verified students.'}
       </AuthHeading>
       <RegisterForm role={role} />
+      <SignInRow text="Already have an account?" />
     </AuthShell>
   );
 }

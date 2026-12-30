@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { LucideIcon } from 'lucide-react';
 import { Logo } from '@/components/layout/logo';
 import { cn } from '@/lib/cn';
+import { AuthPanel, type PanelName } from './auth-panel';
 
 export const textLink = 'rounded-sm font-semibold text-primary hover:underline';
 
@@ -15,35 +16,31 @@ export function LinkRow({ text, children }: { text: string; children: ReactNode 
   );
 }
 
-/** Frame shared by every auth screen: one card on a blue page. */
-export function AuthShell({
-  top,
-  children,
-}: {
-  /** Link in the top right corner. */
-  top?: { text: string; label: string; href: string };
-  children: ReactNode;
-}) {
+/** Under the form, on every page for people who may already have an account. */
+export function SignInRow({ text }: { text: string }) {
+  return (
+    <LinkRow text={text}>
+      <Link href="/login" className={textLink}>
+        Sign in
+      </Link>
+    </LinkRow>
+  );
+}
+
+/** Frame shared by every auth screen: one card on a blue page, with a panel inside it. */
+export function AuthShell({ panel, children }: { panel: PanelName; children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col bg-primary">
-      <header className="flex h-[72px] shrink-0 items-center justify-between gap-4 px-4 lg:px-10">
+      <header className="flex h-[72px] shrink-0 items-center px-4 lg:px-10">
         <Logo onPrimary />
-        {top && (
-          <p className="text-body-s text-primary-tint">
-            {top.text}{' '}
-            <Link
-              href={top.href}
-              className="rounded-sm font-semibold text-surface outline-surface hover:underline"
-            >
-              {top.label}
-            </Link>
-          </p>
-        )}
       </header>
       <div className="flex flex-1 flex-col items-center px-4 pb-10 sm:justify-center">
-        <main className="flex w-full max-w-[480px] flex-col gap-6 rounded-lg bg-surface px-5 py-6 shadow-edge sm:p-10 sm:shadow-edge-lg">
-          {children}
-        </main>
+        <div className="flex w-full max-w-[480px] overflow-hidden rounded-lg bg-surface shadow-edge sm:shadow-edge-lg lg:max-w-[880px]">
+          <main className="flex min-w-0 flex-1 flex-col justify-center gap-6 px-5 py-6 sm:p-10">
+            {children}
+          </main>
+          <AuthPanel name={panel} />
+        </div>
       </div>
     </div>
   );

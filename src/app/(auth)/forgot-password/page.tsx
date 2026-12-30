@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Lock } from 'lucide-react';
-import { AuthHeading, AuthShell } from '@/components/auth/auth-shell';
+import { AuthHeading, AuthShell, SignInRow } from '@/components/auth/auth-shell';
 import { ForgotPasswordForm } from './forgot-password-form';
 
 export const metadata: Metadata = {
@@ -10,11 +10,12 @@ export const metadata: Metadata = {
 
 export default function ForgotPasswordPage() {
   return (
-    <AuthShell top={{ text: 'Remembered it?', label: 'Sign in', href: '/login' }}>
+    <AuthShell panel="security">
       <AuthHeading icon={Lock} title="Forgot your password?">
         Enter your account email and we will send a reset token.
       </AuthHeading>
       <ForgotPasswordForm />
+      <SignInRow text="Remembered it?" />
     </AuthShell>
   );
 }
