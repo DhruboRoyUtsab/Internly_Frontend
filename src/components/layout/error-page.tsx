@@ -4,11 +4,13 @@ import { Lock, Search, type LucideIcon } from 'lucide-react';
 import { buttonStyles } from '@/components/ui/button';
 import { cn } from '@/lib/cn';
 import { Logo } from './logo';
+import { SwitchAccountButton } from './sign-out-button';
 
 const tones = {
   primary: 'bg-primary-tint text-primary',
   info: 'bg-info-tint text-info',
   warning: 'bg-warning-tint text-warning',
+  danger: 'bg-danger-tint text-danger',
 };
 
 /** Says why a page cannot be shown, and what to do next. */
@@ -66,9 +68,14 @@ export function NoAccess() {
       icon={Lock}
       tone="warning"
       title="You do not have access"
-      action={home}
+      action={
+        <>
+          {home}
+          <SwitchAccountButton />
+        </>
+      }
     >
-      This page is for another type of account.
+      This page is for another type of account. Sign in with a different one to open it.
     </ErrorMessage>
   );
 }
