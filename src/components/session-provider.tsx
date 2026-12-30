@@ -9,7 +9,8 @@ interface Session {
   loading: boolean;
   /** Call after login or after changing the user's own details. */
   refresh: () => Promise<void>;
-  signOut: () => Promise<void>;
+  /** Signs out, then loads `path`: the home page unless given. */
+  signOut: (path?: string) => Promise<void>;
 }
 
 const SessionContext = createContext<Session | null>(null);
@@ -41,12 +42,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   const refresh = useCallback(async () => setUser(await fetchUser()), []);
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (path = '/') => {
     const response = await fetch('/api/session', { method: 'DELETE' });
     if (!response.ok) throw new Error('Could not sign out. Please try again.');
     // A full load, so no cached page of this user stays in memory.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign('/');
+    window.location.assign(path);
   }, []);
 
   const value = useMemo(
