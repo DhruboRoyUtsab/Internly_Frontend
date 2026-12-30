@@ -40,7 +40,8 @@ export function AuthShell({
             </LinkRow>
           )}
         </header>
-        <main className="flex w-full max-w-[432px] flex-col gap-6 px-4 pt-6 pb-10 lg:pt-10">
+        {/* On desktop the bottom padding equals the header, so the form lines up with the panel. */}
+        <main className="flex w-full max-w-[432px] flex-1 flex-col gap-6 px-4 pt-6 pb-10 lg:justify-center lg:pt-0 lg:pb-[72px]">
           {children}
         </main>
       </div>
