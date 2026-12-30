@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, CircleCheck, KeyRound, Mail } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { AuthHeading, AuthShell } from '@/components/auth/auth-shell';
+import { AuthHeading, AuthShell, SignInRow } from '@/components/auth/auth-shell';
 import { FormAlert, SubmitButton } from '@/components/auth/form-parts';
 import { useSession } from '@/components/session-provider';
 import { buttonStyles } from '@/components/ui/button';
@@ -29,7 +29,7 @@ export function VerifyEmailView() {
   }
 
   return (
-    <AuthShell top={{ text: 'Already verified?', label: 'Sign in', href: '/login' }}>
+    <AuthShell panel="security">
       <AuthHeading icon={Mail} title="Check your inbox">
         {user
           ? `We sent a verification token to ${user.email}. It works for 7 days.`
@@ -41,7 +41,10 @@ export function VerifyEmailView() {
           refresh().catch(() => undefined);
         }}
       />
-      <ResendToken email={user?.email} />
+      <div className="flex flex-col gap-2">
+        <ResendToken email={user?.email} />
+        <SignInRow text="Already verified?" />
+      </div>
     </AuthShell>
   );
 }
@@ -129,7 +132,7 @@ function nextSteps(user: User | null) {
 function Verified({ email, user }: { email: string; user: User | null }) {
   const { text, main, other } = nextSteps(user);
   return (
-    <AuthShell>
+    <AuthShell panel="security">
       <AuthHeading icon={CircleCheck} tone="success" title="Email verified">
         {email} is confirmed. {text}
       </AuthHeading>

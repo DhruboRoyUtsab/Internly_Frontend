@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, CircleCheck, KeyRound, Lock } from 'lucide-react';
 import { useForm, useWatch } from 'react-hook-form';
-import { AuthHeading, AuthShell, LinkRow, textLink } from '@/components/auth/auth-shell';
+import { AuthHeading, AuthShell, LinkRow, SignInRow, textLink } from '@/components/auth/auth-shell';
 import { FormAlert, SubmitButton } from '@/components/auth/form-parts';
 import { PasswordRules } from '@/components/auth/password-rules';
 import { buttonStyles } from '@/components/ui/button';
@@ -22,7 +22,7 @@ export function ResetPasswordView() {
 
   if (done) {
     return (
-      <AuthShell>
+      <AuthShell panel="security">
         <AuthHeading icon={CircleCheck} tone="success" title="Password updated">
           Use your new password the next time you sign in.
         </AuthHeading>
@@ -35,7 +35,7 @@ export function ResetPasswordView() {
   }
 
   return (
-    <AuthShell top={{ text: 'Remembered it?', label: 'Sign in', href: '/login' }}>
+    <AuthShell panel="security">
       <Suspense>
         <SentAlert />
       </Suspense>
@@ -43,11 +43,14 @@ export function ResetPasswordView() {
         Paste the token, then choose a new password.
       </AuthHeading>
       <ResetPasswordForm onDone={() => setDone(true)} />
-      <LinkRow text="No token?">
-        <Link href="/forgot-password" className={textLink}>
-          Send a new one
-        </Link>
-      </LinkRow>
+      <div className="flex flex-col gap-2">
+        <LinkRow text="No token?">
+          <Link href="/forgot-password" className={textLink}>
+            Send a new one
+          </Link>
+        </LinkRow>
+        <SignInRow text="Remembered it?" />
+      </div>
     </AuthShell>
   );
 }
