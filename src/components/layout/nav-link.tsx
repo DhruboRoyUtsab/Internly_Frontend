@@ -29,8 +29,8 @@ export function NavLink({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex items-center text-body-s font-medium transition-colors',
-        variant === 'pill' ? 'rounded-full px-4 py-2' : 'h-11 gap-3 rounded-md px-3',
+        'flex items-center rounded-md text-body-s font-medium transition-colors',
+        variant === 'pill' ? 'px-4 py-2' : 'h-11 gap-3 px-3',
         active ? 'bg-primary-tint text-primary-dark' : 'text-ink-2 hover:bg-page',
       )}
     >

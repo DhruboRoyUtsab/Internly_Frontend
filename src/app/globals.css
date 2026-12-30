@@ -4,53 +4,56 @@
    Tailwind's own palette is removed so that only design colours can be used. */
 @theme {
   --color-*: initial;
-  --color-primary: #0f766e;
-  --color-primary-dark: #0b3c38;
-  --color-primary-tint: #e7f5f3;
-  --color-accent: #ff8a5b;
-  --color-accent-tint: #fff0ea;
-  --color-accent-ink: #8a3a17;
-  --color-brand: #f0703f;
-  --color-ink: #0f172a;
-  --color-ink-2: #334155;
-  --color-caption: #5b6b7f;
-  --color-line: #e3e8ef;
-  --color-line-strong: #cbd5e1;
-  --color-page: #f6f8fa;
+  --color-primary: #1d4ed8;
+  --color-primary-dark: #1e3a8a;
+  --color-primary-tint: #eff6ff;
+  --color-accent: #facc15;
+  --color-accent-tint: #fef9c3;
+  --color-accent-ink: #713f12;
+  --color-brand: #1d4ed8;
+  --color-ink: #172554;
+  --color-ink-2: #334468;
+  --color-caption: #52607f;
+  --color-line: #dfe7f5;
+  --color-line-strong: #bfcde6;
+  --color-page: #f7f9fe;
   --color-surface: #ffffff;
   --color-success: #1e7a46;
   --color-success-tint: #e6f4ec;
   --color-danger: #b42318;
   --color-danger-tint: #fdecec;
-  --color-info: #2563a8;
-  --color-info-tint: #e1ecf8;
-  --color-warning: #c2410c;
-  --color-warning-tint: #fdeadb;
+  --color-info: #0e6380;
+  --color-info-tint: #dff5fa;
+  --color-warning: #92400e;
+  --color-warning-tint: #fef3c7;
   /* Charts, always in this order. Checked together for colour blindness. */
-  --color-chart-1: #0d9488;
-  --color-chart-2: #e2622f;
-  --color-chart-3: #6d4fc4;
+  --color-chart-1: #1d4ed8;
+  --color-chart-2: #d97706;
+  --color-chart-3: #0891b2;
   --color-on-dark-tile: rgb(255 255 255 / 0.1);
   --color-on-dark-line: rgb(255 255 255 / 0.16);
 
   --radius-*: initial;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 
   --shadow-*: initial;
   --shadow-card: 0 1px 3px rgb(15 23 41 / 0.05);
   --shadow-overlay: 0 16px 40px -8px rgb(15 23 41 / 0.18);
+  /* A solid yellow edge, for the card on the sign-in pages. */
+  --shadow-edge: 8px 8px 0 var(--color-accent);
+  --shadow-edge-lg: 14px 14px 0 var(--color-accent);
 
   --text-*: initial;
   --text-display: 40px;
   --text-display--line-height: 48px;
   --text-display--letter-spacing: -1px;
-  --text-display--font-weight: 700;
+  --text-display--font-weight: 800;
   --text-h1: 32px;
   --text-h1--line-height: 40px;
   --text-h1--letter-spacing: -0.8px;
-  --text-h1--font-weight: 600;
+  --text-h1--font-weight: 700;
   --text-h2: 24px;
   --text-h2--line-height: 32px;
   --text-h2--letter-spacing: -0.5px;
@@ -62,7 +65,7 @@
   --text-logo: 20px;
   --text-logo--line-height: 28px;
   --text-logo--letter-spacing: -0.5px;
-  --text-logo--font-weight: 700;
+  --text-logo--font-weight: 800;
   --text-body-l: 16px;
   --text-body-l--line-height: 26px;
   --text-body: 15px;
@@ -77,8 +80,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope);
-  --font-heading: var(--font-bricolage);
+  --font-sans: var(--font-jakarta);
 }
 
 @layer base {
@@ -90,12 +92,6 @@
 
   body {
     @apply bg-page font-sans text-body text-ink antialiased;
-  }
-
-  h1,
-  h2,
-  h3 {
-    @apply font-heading;
   }
 
   /* Icon line width in Figma; Lucide's default is 2. */

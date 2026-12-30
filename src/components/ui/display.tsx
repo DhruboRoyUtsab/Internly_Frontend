@@ -69,7 +69,7 @@ export function IconTile({ icon: Icon }: { icon: LucideIcon }) {
 }
 
 export const chipStyles =
-  'inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-page px-3 py-2 text-body-s text-ink-2';
+  'inline-flex max-w-full items-center gap-2 rounded-md border border-line bg-page px-3 py-2 text-body-s text-ink-2';
 
 const badgeTones = {
   success: 'bg-success-tint text-success',
@@ -105,7 +105,7 @@ export function Badge({
 const avatarSizes = {
   s: 'size-9 text-note-s',
   m: 'size-12 text-body',
-  l: 'size-[88px] text-h2 font-heading',
+  l: 'size-[88px] text-h2',
 };
 
 export function Avatar({ name, size = 's' }: { name: string; size?: keyof typeof avatarSizes }) {
@@ -173,7 +173,7 @@ export function Stat({
         <Icon aria-hidden className="size-5" />
       </span>
       <div className="min-w-0">
-        <p className="font-heading text-h2 text-ink">{value}</p>
+        <p className="text-h2 text-ink">{value}</p>
         <p className="text-body-s text-caption">{label}</p>
       </div>
     </div>

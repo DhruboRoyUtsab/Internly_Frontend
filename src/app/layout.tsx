@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Manrope } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { SessionProvider } from '@/components/session-provider';
 import './globals.css';
 
-const manrope = Manrope({ variable: '--font-manrope', subsets: ['latin'] });
-const bricolage = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'] });
+const jakarta = Plus_Jakarta_Sans({ variable: '--font-jakarta', subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: { default: 'Internly', template: '%s · Internly' },
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${bricolage.variable}`}>
+    <html lang="en" className={jakarta.variable}>
       <body>
         <SessionProvider>{children}</SessionProvider>
         <Toaster
