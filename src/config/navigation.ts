@@ -46,6 +46,7 @@ export const studentMenu: NavItem[] = [
 ];
 
 export const recruiterNav: NavItem[] = [
+  { label: 'Overview', href: '/recruiter/dashboard' },
   { label: 'My internships', href: '/recruiter/internships' },
   { label: 'My profile', href: '/recruiter/profile' },
 ];
