@@ -29,10 +29,7 @@ export function VerifyEmailView() {
   }
 
   return (
-    <AuthShell
-      panel="security"
-      top={{ text: 'Already verified?', label: 'Sign in', href: '/login' }}
-    >
+    <AuthShell top={{ text: 'Already verified?', label: 'Sign in', href: '/login' }}>
       <AuthHeading icon={Mail} title="Check your inbox">
         {user
           ? `We sent a verification token to ${user.email}. It works for 7 days.`
@@ -132,7 +129,7 @@ function nextSteps(user: User | null) {
 function Verified({ email, user }: { email: string; user: User | null }) {
   const { text, main, other } = nextSteps(user);
   return (
-    <AuthShell panel="security">
+    <AuthShell>
       <AuthHeading icon={CircleCheck} tone="success" title="Email verified">
         {email} is confirmed. {text}
       </AuthHeading>

@@ -22,7 +22,7 @@ export function ResetPasswordView() {
 
   if (done) {
     return (
-      <AuthShell panel="security">
+      <AuthShell>
         <AuthHeading icon={CircleCheck} tone="success" title="Password updated">
           Use your new password the next time you sign in.
         </AuthHeading>
@@ -35,7 +35,7 @@ export function ResetPasswordView() {
   }
 
   return (
-    <AuthShell panel="security" top={{ text: 'Remembered it?', label: 'Sign in', href: '/login' }}>
+    <AuthShell top={{ text: 'Remembered it?', label: 'Sign in', href: '/login' }}>
       <Suspense>
         <SentAlert />
       </Suspense>

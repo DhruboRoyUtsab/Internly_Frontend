@@ -13,10 +13,7 @@ const roles = [
 export function RegisterView({ role }: { role: 'student' | 'recruiter' }) {
   const isStudent = role === 'student';
   return (
-    <AuthShell
-      panel={role}
-      top={{ text: 'Already have an account?', label: 'Sign in', href: '/login' }}
-    >
+    <AuthShell top={{ text: 'Already have an account?', label: 'Sign in', href: '/login' }}>
       <nav
         aria-label="Account type"
         className="flex gap-1 rounded-lg border border-line bg-page p-1 text-body-s font-semibold"
