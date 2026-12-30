@@ -10,10 +10,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <AuthShell
-      panel="student"
-      top={{ text: 'New to Internly?', label: 'Create account', href: '/register' }}
-    >
+    <AuthShell top={{ text: 'New to Internly?', label: 'Create account', href: '/register' }}>
       <AuthHeading title="Welcome back">
         Sign in to your student, recruiter or admin account.
       </AuthHeading>

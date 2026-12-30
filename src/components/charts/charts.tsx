@@ -206,7 +206,7 @@ export function DonutChart({ data, noun }: Omit<ChartProps, 'money'>) {
           </PieChart>
         </ResponsiveContainer>
         <p className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-heading text-h2">{total.toLocaleString('en-US')}</span>
+          <span className="text-h2">{total.toLocaleString('en-US')}</span>
           <span className="text-note text-caption">{noun}</span>
         </p>
       </div>

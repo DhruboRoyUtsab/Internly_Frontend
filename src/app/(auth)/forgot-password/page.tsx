@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ForgotPasswordPage() {
   return (
-    <AuthShell panel="security" top={{ text: 'Remembered it?', label: 'Sign in', href: '/login' }}>
+    <AuthShell top={{ text: 'Remembered it?', label: 'Sign in', href: '/login' }}>
       <AuthHeading icon={Lock} title="Forgot your password?">
         Enter your account email and we will send a reset token.
       </AuthHeading>
