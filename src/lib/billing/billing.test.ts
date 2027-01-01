@@ -8,6 +8,7 @@ import {
   auditValue,
   formatMoney,
   isDemoCheckout,
+  isExpiredActive,
   receiptLink,
   refundable,
   subscriptionState,
@@ -38,6 +39,23 @@ describe('subscriptionState', () => {
 
   it('does not call a subscription active once its period is over', () => {
     expect(subscriptionState(mine(false, { status: 'ACTIVE' }))).toBe('ended');
+  });
+});
+
+describe('isExpiredActive', () => {
+  const now = Date.parse('2026-12-20T00:00:00Z');
+
+  it('flags ACTIVE subscriptions whose paid period has passed', () => {
+    expect(
+      isExpiredActive({ status: 'ACTIVE', currentPeriodEnd: '2026-12-13T00:00:00Z' }, now),
+    ).toBe(true);
+    expect(
+      isExpiredActive({ status: 'ACTIVE', currentPeriodEnd: '2026-12-25T00:00:00Z' }, now),
+    ).toBe(false);
+    expect(isExpiredActive({ status: 'ACTIVE', currentPeriodEnd: null }, now)).toBe(false);
+    expect(
+      isExpiredActive({ status: 'CANCELED', currentPeriodEnd: '2026-12-13T00:00:00Z' }, now),
+    ).toBe(false);
   });
 });
 

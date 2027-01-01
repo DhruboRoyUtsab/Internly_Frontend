@@ -4,6 +4,7 @@ import type {
   MySubscription,
   Payment,
   PaymentStatus,
+  Subscription,
   SubscriptionStatus,
 } from './types';
 
@@ -27,6 +28,14 @@ export function subscriptionState({
   if (!subscription || subscription.status === 'INCOMPLETE') return 'none';
   if (entitlement.isPremium) return subscription.cancelAtPeriodEnd ? 'ending' : 'active';
   return subscription.status === 'PAST_DUE' ? 'pastDue' : 'ended';
+}
+
+/** True when the API still says ACTIVE even though the paid period has already passed. */
+export function isExpiredActive(
+  { status, currentPeriodEnd }: Pick<Subscription, 'status' | 'currentPeriodEnd'>,
+  now = Date.now(),
+): boolean {
+  return status === 'ACTIVE' && Boolean(currentPeriodEnd && Date.parse(currentPeriodEnd) <= now);
 }
 
 /** What can still be refunded. */
