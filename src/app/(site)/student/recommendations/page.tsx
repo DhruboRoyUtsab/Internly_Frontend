@@ -87,7 +87,13 @@ export default async function RecommendationsPage() {
 }
 
 function RecommendationCard({ item }: { item: Recommendation }) {
-  const facts = [item.companyName, item.location, `Apply by ${formatShortDate(item.deadline)}`];
+  const deadline =
+    item.deadline && !Number.isNaN(Date.parse(item.deadline))
+      ? `Apply by ${formatShortDate(item.deadline)}`
+      : null;
+  const facts = [item.companyName, item.location, deadline];
+  const matchingSkills = item.matchingSkills ?? [];
+  const missingSkills = item.missingSkills ?? [];
   return (
     <Card className="flex flex-col gap-5">
       <div className="flex items-start justify-between gap-4">
@@ -100,9 +106,11 @@ function RecommendationCard({ item }: { item: Recommendation }) {
           <p className="text-body-s wrap-break-word text-caption">
             {facts.filter(Boolean).join(' · ')}
           </p>
-          <div>
-            <Badge>{workModes[item.workMode]}</Badge>
-          </div>
+          {item.workMode && workModes[item.workMode] && (
+            <div>
+              <Badge>{workModes[item.workMode]}</Badge>
+            </div>
+          )}
         </div>
         <p className="shrink-0 text-right">
           <span className="block text-h2 text-primary">{item.matchScore}%</span>
@@ -111,14 +119,14 @@ function RecommendationCard({ item }: { item: Recommendation }) {
       </div>
       <p className="text-body-s wrap-break-word text-ink-2">{item.explanation}</p>
       <ul aria-label="Skills this internship lists" className="flex flex-wrap gap-2">
-        {item.matchingSkills.map((skill) => (
+        {matchingSkills.map((skill) => (
           <li key={skill} className={cn(chipStyles, 'bg-success-tint text-success')}>
             <Check aria-hidden className="size-4 shrink-0" />
             <span className="min-w-0 wrap-break-word">{skill}</span>
             <span className="sr-only">(you have it)</span>
           </li>
         ))}
-        {item.missingSkills.map((skill) => (
+        {missingSkills.map((skill) => (
           <li key={skill} className={chipStyles}>
             <span className="min-w-0 wrap-break-word">{skill}</span>
             <span className="sr-only">(not in your profile)</span>
