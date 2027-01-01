@@ -73,7 +73,7 @@ export default async function InternshipPage({ params }: PageProps<'/internships
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex min-w-0 flex-col gap-5">
           {internship.isLocked ? (
-            <Preview text={internship.descriptionPreview} tier={access.tier} />
+            <Preview id={internship.id} text={internship.descriptionPreview} tier={access.tier} />
           ) : (
             <Full internship={internship} />
           )}
@@ -83,6 +83,9 @@ export default async function InternshipPage({ params }: PageProps<'/internships
     </>
   );
 }
+
+/** Brings the visitor back to this internship after signing in. */
+const signInHref = (id: string) => `/login?next=/internships/${id}`;
 
 function ApplyLink({
   tier,
@@ -97,7 +100,7 @@ function ApplyLink({
   if (tier === 'STAFF') return null;
   const [href, label] =
     tier === 'GUEST'
-      ? ['/login', 'Sign in to apply']
+      ? [signInHref(id), 'Sign in to apply']
       : needsPremium
         ? ['/pricing', 'Get Premium to apply']
         : [`/internships/${id}/apply`, 'Apply now'];
@@ -116,7 +119,7 @@ const locked = [
   'Recruiter name and bio',
 ];
 
-function Preview({ text, tier }: { text: string; tier: AccessTier }) {
+function Preview({ id, text, tier }: { id: string; text: string; tier: AccessTier }) {
   const guest = tier === 'GUEST';
   return (
     <>
@@ -147,7 +150,7 @@ function Preview({ text, tier }: { text: string; tier: AccessTier }) {
           ))}
         </ul>
         {guest ? (
-          <Link href="/login" className={buttonStyles()}>
+          <Link href={signInHref(id)} className={buttonStyles()}>
             Sign in
           </Link>
         ) : (
