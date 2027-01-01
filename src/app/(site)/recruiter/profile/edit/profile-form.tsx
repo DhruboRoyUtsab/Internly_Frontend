@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { FormAlert } from '@/components/auth/form-parts';
 import { RecruiterPhoto } from '@/components/recruiter/recruiter-photo';
+import { useSession } from '@/components/session-provider';
 import { Button, buttonStyles } from '@/components/ui/button';
 import { Card } from '@/components/ui/display';
 import { Input, Textarea } from '@/components/ui/field';
@@ -37,6 +38,7 @@ export function RecruiterProfileForm({
   profile: RecruiterProfile;
 }) {
   const router = useRouter();
+  const { refresh } = useSession();
   const path = `/recruiters/profile/${userId}` as const;
   const [isLeaving, startLeaving] = useTransition();
   const [removing, setRemoving] = useState(false);
@@ -89,6 +91,8 @@ export function RecruiterProfileForm({
       applyServerError(form, error);
       return;
     }
+    // The header shows the name. It is saved now, even if the photo below fails.
+    await refresh().catch(() => undefined);
     if (photo) {
       const body = new FormData();
       body.append('image', photo);
