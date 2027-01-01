@@ -139,8 +139,8 @@ export function TrendChart({ data, noun, money }: ChartProps) {
             axisLine={false}
             allowDecimals={false}
             tickCount={4}
-            // Keeps a scale when every value is zero.
-            domain={[0, (max: number) => Math.max(max, 3)]}
+            // Even steps, and a scale when every value is zero.
+            domain={[0, data.some((point) => point.value > 3) ? 'auto' : 3]}
           />
           <Tooltip
             content={<Tip noun={noun} money={money} />}

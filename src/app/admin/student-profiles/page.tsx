@@ -117,19 +117,21 @@ async function ProfileList({ filters: { q, page } }: { filters: z.infer<typeof p
               <Th>Institution</Th>
               <Th>Degree program</Th>
               <Th>Graduation</Th>
-              <Th className="text-right">Actions</Th>
+              <Th pinned className="text-right">
+                Actions
+              </Th>
             </tr>
           </thead>
           <tbody>
             {rows.map(({ profile, name, email }) => (
               <tr key={profile.id}>
-                <Td className="min-w-56">
+                <Td className="min-w-70">
                   <Person name={name} email={email} />
                 </Td>
                 <Td className="min-w-40 wrap-anywhere">{profile.institution || none}</Td>
                 <Td className="min-w-40 wrap-anywhere">{profile.degreeProgram || none}</Td>
-                <Td>{profile.graduationYear || none}</Td>
-                <Td>
+                <Td className="whitespace-nowrap">{profile.graduationYear || none}</Td>
+                <Td pinned>
                   <ProfileActions profile={profile} />
                 </Td>
               </tr>
