@@ -21,7 +21,6 @@ const premium = [
   'Full details: description, stipend, openings and skills',
   'Apply to Premium-only internships',
   'Recommendations that match your skills',
-  'See how many students applied and what they have in common',
 ];
 
 /** Undefined when the API cannot answer. */

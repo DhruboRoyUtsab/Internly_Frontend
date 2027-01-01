@@ -54,8 +54,7 @@ function NoPlan() {
       <div className="flex flex-col gap-1">
         <h2 className="text-h3">You are on the free plan</h2>
         <p className="text-body-s text-caption">
-          Premium shows full internship details, recommendations that match your skills, and how
-          many students applied.
+          Premium shows full internship details and recommendations that match your skills.
         </p>
       </div>
       <SeePremium>See Premium</SeePremium>
