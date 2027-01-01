@@ -32,6 +32,26 @@ function Status({ item }: { item: ListedInternship }) {
   );
 }
 
+/** The API hides a closed internship, so its details page would say it cannot be found. */
+function Title({
+  item,
+  canEdit,
+  className,
+}: {
+  item: ListedInternship;
+  canEdit: boolean;
+  className: string;
+}) {
+  const hidden = item.status === 'INACTIVE';
+  if (hidden && !canEdit) return <span className={className}>{item.title}</span>;
+  const href = hidden ? `/recruiter/internships/${item.id}/edit` : `/internships/${item.id}`;
+  return (
+    <Link href={href} className={cn(className, 'hover:underline')}>
+      {item.title}
+    </Link>
+  );
+}
+
 /** "Novatech Ltd · Dhaka · Hybrid" */
 function subtitleOf(item: ListedInternship) {
   const parts = [item.companyName, placeOf(item)];
@@ -114,12 +134,7 @@ export function InternshipList({
             {items.map((item) => (
               <tr key={item.id}>
                 <Td className="min-w-64">
-                  <Link
-                    href={`/internships/${item.id}`}
-                    className="font-semibold text-ink hover:underline"
-                  >
-                    {item.title}
-                  </Link>
+                  <Title item={item} canEdit={canEdit} className="font-semibold text-ink" />
                   <p className="text-note text-caption">{subtitleOf(item)}</p>
                 </Td>
                 <Td className="whitespace-nowrap">{formatShortDate(item.deadline)}</Td>
@@ -142,9 +157,7 @@ export function InternshipList({
           <li key={item.id}>
             <Card className="flex flex-col gap-4">
               <div>
-                <Link href={`/internships/${item.id}`} className="font-semibold text-ink">
-                  {item.title}
-                </Link>
+                <Title item={item} canEdit={canEdit} className="font-semibold text-ink" />
                 <p className="text-note text-caption">{subtitleOf(item)}</p>
               </div>
               <div className="flex flex-wrap gap-2">
