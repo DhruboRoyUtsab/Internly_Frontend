@@ -7,6 +7,8 @@ const variants = {
   secondary: 'border border-line-strong bg-surface text-ink hover:bg-page',
   ghost: 'text-primary hover:bg-primary-tint',
   danger: 'bg-danger text-surface hover:opacity-90',
+  /** The yellow search button, mostly on blue or white. */
+  accent: 'bg-accent text-ink hover:brightness-95',
 };
 
 const sizes = {
@@ -24,7 +26,7 @@ interface Style {
 /** Use on a <Link> that should look like a button. */
 export function buttonStyles({ variant = 'primary', size = 'l', className }: Style = {}) {
   return cn(
-    'inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-colors',
+    'inline-flex shrink-0 items-center justify-center gap-2 rounded-sm font-semibold whitespace-nowrap transition-colors',
     'disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px]',
     variants[variant],
     sizes[size],

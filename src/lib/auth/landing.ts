@@ -1,7 +1,7 @@
 import type { Role } from './types';
 
 const home: Record<Role, string> = {
-  STUDENT: '/student/profile',
+  STUDENT: '/student',
   RECRUITER: '/recruiter/internships',
   ADMIN: '/admin',
 };

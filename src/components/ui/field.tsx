@@ -14,7 +14,7 @@ export interface FieldProps {
 }
 
 const box =
-  'w-full rounded-md border border-line-strong bg-surface text-ink placeholder:text-caption ' +
+  'w-full rounded-sm border border-line-strong bg-surface text-ink placeholder:text-caption ' +
   'focus:border-primary focus:outline-1 focus:outline-offset-0 focus:outline-primary ' +
   'aria-invalid:border-danger aria-invalid:outline-1 aria-invalid:outline-offset-0 aria-invalid:outline-danger ' +
   'disabled:border-line disabled:bg-page disabled:text-caption';

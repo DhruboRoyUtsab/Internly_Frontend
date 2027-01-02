@@ -176,7 +176,7 @@ function Suggestion({
   return (
     <div className="flex flex-wrap items-center gap-4 sm:flex-nowrap">
       <IconTile icon={icon} />
-      <div className="min-w-0 flex-1 text-body-s">
+      <div className="min-w-24 flex-1 text-body-s">
         <h3 className="font-sans font-semibold">{title}</h3>
         <p className="text-caption">{text}</p>
       </div>

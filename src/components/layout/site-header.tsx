@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Bell, ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { NotificationBell } from '@/components/notifications/notification-bell';
 import { useSession } from '@/components/session-provider';
 import { buttonStyles } from '@/components/ui/button';
 import { Avatar, Badge } from '@/components/ui/display';
@@ -54,13 +55,7 @@ export function SiteHeader() {
             <Skeleton className="h-9 w-24 rounded-full" />
           ) : user ? (
             <>
-              <Link
-                href="/account/notifications"
-                aria-label="Notifications"
-                className="grid size-11 place-items-center rounded-full border border-line text-ink hover:bg-page"
-              >
-                <Bell className="size-[18px]" />
-              </Link>
+              <NotificationBell />
               <button
                 type="button"
                 aria-expanded={open}

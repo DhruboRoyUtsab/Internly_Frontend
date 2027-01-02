@@ -81,6 +81,7 @@
 
 @theme inline {
   --font-sans: var(--font-jakarta);
+  --font-heading: var(--font-jakarta);
 }
 
 @layer base {

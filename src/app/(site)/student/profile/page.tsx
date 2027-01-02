@@ -129,22 +129,14 @@ function Details({ profile }: { profile: StudentProfile }) {
     <>
       <Card className="flex flex-col gap-5">
         <h2 className="text-h3">Education</h2>
-        <dl className="grid gap-5 sm:grid-cols-6">
-          <Detail label="Institution" className="sm:col-span-3">
+        <dl className="grid gap-5 sm:grid-cols-3">
+          <Detail label="Institution" className="sm:col-span-2">
             {profile.institution}
           </Detail>
-          <Detail label="Degree program" className="sm:col-span-3">
-            {profile.degreeProgram}
-          </Detail>
-          <Detail label="Department" className="sm:col-span-2">
-            {profile.department}
-          </Detail>
-          <Detail label="Study year" className="sm:col-span-2">
-            {profile.studyYear && `Year ${profile.studyYear}`}
-          </Detail>
-          <Detail label="Graduation year" className="sm:col-span-2">
-            {profile.graduationYear}
-          </Detail>
+          <Detail label="Degree program">{profile.degreeProgram}</Detail>
+          <Detail label="Department">{profile.department}</Detail>
+          <Detail label="Study year">{profile.studyYear && `Year ${profile.studyYear}`}</Detail>
+          <Detail label="Graduation year">{profile.graduationYear}</Detail>
         </dl>
       </Card>
 

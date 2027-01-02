@@ -122,13 +122,15 @@ async function UserList({ filters }: { filters: z.infer<typeof userFilters> }) {
               <Th>Status</Th>
               <Th>Email</Th>
               <Th>Joined</Th>
-              <Th className="text-right">Actions</Th>
+              <Th pinned className="text-right">
+                Actions
+              </Th>
             </tr>
           </thead>
           <tbody>
             {items.map((user) => (
               <tr key={user.id}>
-                <Td className="min-w-56">
+                <Td className="min-w-70">
                   <Person name={user.fullName} you={user.id === me.id} email={user.email} />
                 </Td>
                 <Td>
@@ -143,7 +145,7 @@ async function UserList({ filters }: { filters: z.infer<typeof userFilters> }) {
                   </Badge>
                 </Td>
                 <Td className="whitespace-nowrap">{formatShortDate(user.createdAt)}</Td>
-                <Td>{user.id !== me.id && <UserActions user={user} />}</Td>
+                <Td pinned>{user.id !== me.id && <UserActions user={user} />}</Td>
               </tr>
             ))}
           </tbody>

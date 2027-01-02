@@ -15,7 +15,8 @@ export function Table({
 }) {
   return (
     <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-card">
-      <div className="overflow-x-auto">
+      {/* `relative` keeps hidden screen reader text inside, or it widens the whole page. */}
+      <div className="relative overflow-x-auto">
         <table className={cn('w-full text-left text-body-s', className)} {...props} />
       </div>
       {footer && <div className="border-t border-line px-6 empty:hidden">{footer}</div>}
@@ -23,12 +24,22 @@ export function Table({
   );
 }
 
-export function Th({ className, ...props }: ComponentProps<'th'>) {
+/** Stays at the right edge while the table scrolls; the columns fade out below it. */
+const pinnedStyles =
+  'sticky right-0 before:pointer-events-none before:absolute before:inset-y-0 before:-left-4 before:w-4 before:bg-linear-to-r before:from-transparent';
+
+/** `pinned` is for the actions column, on both its <Th> and <Td>. */
+interface Pinned {
+  pinned?: boolean;
+}
+
+export function Th({ className, pinned, ...props }: ComponentProps<'th'> & Pinned) {
   return (
     <th
       scope="col"
       className={cn(
         'h-12 border-b border-line bg-page px-4 text-note-s font-semibold whitespace-nowrap text-caption first:pl-6 last:pr-6',
+        pinned && [pinnedStyles, 'before:to-page'],
         className,
       )}
       {...props}
@@ -36,11 +47,12 @@ export function Th({ className, ...props }: ComponentProps<'th'>) {
   );
 }
 
-export function Td({ className, ...props }: ComponentProps<'td'>) {
+export function Td({ className, pinned, ...props }: ComponentProps<'td'> & Pinned) {
   return (
     <td
       className={cn(
-        'h-[76px] border-b border-line px-4 text-ink-2 first:pl-6 last:pr-6 [tr:last-child>&]:border-0',
+        'h-[76px] border-b border-line px-4 py-3 text-ink-2 first:pl-6 last:pr-6 [tr:last-child>&]:border-0',
+        pinned && [pinnedStyles, 'bg-surface before:to-surface'],
         className,
       )}
       {...props}

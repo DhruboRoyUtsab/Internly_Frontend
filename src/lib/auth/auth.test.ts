@@ -9,7 +9,7 @@ import { landingPath } from './landing';
 
 describe('landingPath', () => {
   it('sends each role to its own start page', () => {
-    expect(landingPath('STUDENT')).toBe('/student/profile');
+    expect(landingPath('STUDENT')).toBe('/student');
     expect(landingPath('RECRUITER', null)).toBe('/recruiter/internships');
     expect(landingPath('ADMIN', '')).toBe('/admin');
   });
@@ -28,7 +28,7 @@ describe('landingPath', () => {
     '/admin/users',
     '/x/../admin/users',
   ])('ignores %j for a student', (next) => {
-    expect(landingPath('STUDENT', next)).toBe('/student/profile');
+    expect(landingPath('STUDENT', next)).toBe('/student');
   });
 });
 

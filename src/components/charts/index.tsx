@@ -11,6 +11,11 @@ export const ColumnChart = dynamic(() => import('./charts').then((charts) => cha
   loading: () => <Skeleton className="h-52" />,
 });
 
+export const RowChart = dynamic(() => import('./charts').then((charts) => charts.RowChart), {
+  ssr: false,
+  loading: () => <Skeleton className="h-52" />,
+});
+
 export const TrendChart = dynamic(() => import('./charts').then((charts) => charts.TrendChart), {
   ssr: false,
   loading: () => <Skeleton className="h-61" />,

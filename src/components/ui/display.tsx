@@ -27,7 +27,7 @@ export function PageHeading({
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <div className={cn('flex flex-col', compact ? 'gap-1' : 'gap-2')}>
+      <div className={cn('flex max-w-full flex-col wrap-break-word', compact ? 'gap-1' : 'gap-2')}>
         {breadcrumb}
         <h1 className={cn('text-h1', !compact && 'lg:text-display')}>{title}</h1>
         {description && (
@@ -173,7 +173,7 @@ export function Stat({
         <Icon aria-hidden className="size-5" />
       </span>
       <div className="min-w-0">
-        <p className="text-h2 text-ink">{value}</p>
+        <p className="text-h2 wrap-anywhere text-ink">{value}</p>
         <p className="text-body-s text-caption">{label}</p>
       </div>
     </div>

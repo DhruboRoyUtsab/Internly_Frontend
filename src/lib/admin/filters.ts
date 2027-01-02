@@ -21,6 +21,35 @@ export const requestFilters = z.object({
 
 export const profileFilters = z.object({ q, page });
 
+export const subscriptionFilters = z.object({
+  status: z.enum(['', 'ACTIVE', 'PAST_DUE', 'CANCELED', 'EXPIRED', 'INCOMPLETE']).catch(''),
+  page,
+});
+
+export const paymentFilters = z.object({
+  status: z
+    .enum(['', 'SUCCEEDED', 'FAILED', 'REFUNDED', 'PARTIALLY_REFUNDED', 'PENDING'])
+    .catch(''),
+  page,
+});
+
+/** What the API writes to the audit log about. */
+export const auditEntities = {
+  User: 'Users',
+  StudentProfile: 'Student profiles',
+  StudentVerification: 'Verifications',
+  Subscription: 'Subscriptions',
+  Payment: 'Payments',
+  Internship: 'Internship insights',
+  Recommendation: 'Recommendations',
+};
+
+export const auditFilters = z.object({
+  q,
+  entity: z.enum(['', ...(Object.keys(auditEntities) as (keyof typeof auditEntities)[])]).catch(''),
+  page,
+});
+
 /** Leaves out empty values; the API refuses `role=`. */
 export function queryString(values: Record<string, string | number>): string {
   return new URLSearchParams(
