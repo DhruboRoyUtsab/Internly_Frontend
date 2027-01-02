@@ -19,7 +19,7 @@ export function SavedInternshipCard({
           <h2 className="font-sans text-body font-semibold">Internship removed</h2>
           <p className="text-body-s text-caption">The recruiter deleted this internship.</p>
         </div>
-        <SaveButton internshipId={internshipId} name="this internship" initialSaved icon />
+        <SaveButton internshipId={internshipId} initialSaved icon refresh={false} />
       </Card>
     );
   }
@@ -41,7 +41,7 @@ export function SavedInternshipCard({
             {[companyName, location].filter(Boolean).join(' · ')}
           </p>
         </div>
-        <SaveButton internshipId={internshipId} name={title} initialSaved icon />
+        <SaveButton internshipId={internshipId} name={title} initialSaved icon refresh={false} />
       </div>
       <div className="flex flex-wrap gap-2">
         <Badge>{workModes[workMode]}</Badge>

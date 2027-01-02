@@ -10,6 +10,7 @@ import { Alert } from '@/components/ui/display';
 import { EmptyState, Skeleton } from '@/components/ui/states';
 import { Pagination } from '@/components/ui/table';
 import { queryString } from '@/lib/admin/filters';
+import { savedIdsFor } from '@/lib/applications/queries';
 import { BROWSE_PAGE_SIZE, browseFilters, type BrowseFilters } from '@/lib/internships/filters';
 import { browseInternships } from '@/lib/internships/queries';
 import type { AccessTier } from '@/lib/internships/types';
@@ -119,6 +120,7 @@ async function Results({ query, filters }: { query: string; filters: BrowseFilte
     redirect(`/internships?${queryString({ ...filters, page: meta.totalPages })}`);
   }
 
+  const saved = await savedIdsFor(meta.access.tier);
   const notice = notices[meta.access.tier];
   const { search, location, workMode, sortBy } = filters;
   return (
@@ -126,7 +128,11 @@ async function Results({ query, filters }: { query: string; filters: BrowseFilte
       {notice && <Alert title={notice.title}>{notice.text}</Alert>}
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {data.map((internship) => (
-          <InternshipCard key={internship.id} internship={internship} />
+          <InternshipCard
+            key={internship.id}
+            internship={internship}
+            saved={saved?.has(internship.id)}
+          />
         ))}
       </div>
       <Pagination

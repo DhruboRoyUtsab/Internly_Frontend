@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Bookmark, BookmarkCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ export function SaveButton({
   initialSaved,
   icon = false,
   name = 'this internship',
+  refresh = true,
 }: {
   internshipId: string;
   initialSaved: boolean;
@@ -21,7 +23,13 @@ export function SaveButton({
   icon?: boolean;
   /** Tells screen readers which card the bookmark belongs to. */
   name?: string;
+  /**
+   * Reloads the page's data, so going back to a list does not show the old bookmark.
+   * Off on the saved list, where the card would disappear before it can be saved again.
+   */
+  refresh?: boolean;
 }) {
+  const router = useRouter();
   const [saved, setSaved] = useState(initialSaved);
   const [pending, setPending] = useState(false);
 
@@ -41,6 +49,7 @@ export function SaveButton({
     setSaved(!saved);
     setPending(false);
     toast.success(saved ? 'Removed from saved internships' : 'Internship saved');
+    if (refresh) router.refresh();
   };
 
   if (icon) {

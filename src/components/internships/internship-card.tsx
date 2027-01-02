@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Calendar } from 'lucide-react';
+import { SaveButton } from '@/components/student/save-button';
 import { Badge } from '@/components/ui/display';
 import { formatShortDate } from '@/lib/format';
 import { placeOf, workModeNames } from '@/lib/internships/format';
@@ -21,13 +22,20 @@ export function CompanyTile({ name, large = false }: { name: string; large?: boo
   );
 }
 
-export function InternshipCard({ internship }: { internship: PublicInternship }) {
+export function InternshipCard({
+  internship,
+  saved,
+}: {
+  internship: PublicInternship;
+  /** Shows the bookmark. Leave it out for visitors who cannot save internships. */
+  saved?: boolean;
+}) {
   const { id, title, companyName, duration, deadline, workMode, isPremiumExclusive } = internship;
   return (
     <article className="relative flex min-w-0 flex-col gap-4 rounded-lg border border-line bg-surface p-5 shadow-card transition-colors focus-within:border-primary hover:border-line-strong">
       <div className="flex items-start gap-4">
         <CompanyTile name={companyName} />
-        <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h3 className="font-sans text-body font-semibold wrap-break-word">
             {/* The link covers the whole card. */}
             <Link href={`/internships/${id}`} className="after:absolute after:inset-0">
@@ -38,6 +46,12 @@ export function InternshipCard({ internship }: { internship: PublicInternship })
             {companyName} · {placeOf(internship)}
           </p>
         </div>
+        {saved !== undefined && (
+          // Above the link that covers the card.
+          <div className="relative">
+            <SaveButton internshipId={id} name={title} initialSaved={saved} icon />
+          </div>
+        )}
       </div>
       <div className="flex flex-wrap gap-2">
         <Badge>{workModeNames[workMode]}</Badge>

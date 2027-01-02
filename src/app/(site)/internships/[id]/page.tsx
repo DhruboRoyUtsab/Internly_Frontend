@@ -4,9 +4,11 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Lock, Sparkles } from 'lucide-react';
 import { CompanyTile } from '@/components/internships/internship-card';
 import { RecruiterPhoto } from '@/components/recruiter/recruiter-photo';
+import { SaveButton } from '@/components/student/save-button';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { buttonStyles } from '@/components/ui/button';
 import { Alert, Badge, Card, chipStyles, Detail } from '@/components/ui/display';
+import { savedIdsFor } from '@/lib/applications/queries';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
 import { isClosed, workModeNames } from '@/lib/internships/format';
@@ -32,6 +34,7 @@ export default async function InternshipPage({ params }: PageProps<'/internships
   const { internship, access } = result;
   const { title, companyName, workMode, duration, deadline } = internship;
   const closed = isClosed(deadline);
+  const saved = closed ? null : await savedIdsFor(access.tier);
   const needsPremium = internship.isPremiumExclusive && access.tier === 'FREE';
 
   return (
@@ -51,7 +54,15 @@ export default async function InternshipPage({ params }: PageProps<'/internships
             </div>
           </div>
         </div>
-        {!closed && <ApplyLink tier={access.tier} id={internship.id} needsPremium={needsPremium} />}
+        {/* Recruiters and admins cannot apply. */}
+        {!closed && access.tier !== 'STAFF' && (
+          <div className="flex flex-col gap-3">
+            <ApplyLink tier={access.tier} id={internship.id} needsPremium={needsPremium} />
+            {saved && (
+              <SaveButton internshipId={internship.id} initialSaved={saved.has(internship.id)} />
+            )}
+          </div>
+        )}
       </Card>
 
       {closed ? (
@@ -96,8 +107,6 @@ function ApplyLink({
   id: string;
   needsPremium: boolean;
 }) {
-  // Recruiters and admins cannot apply.
-  if (tier === 'STAFF') return null;
   const [href, label] =
     tier === 'GUEST'
       ? [signInHref(id), 'Sign in to apply']

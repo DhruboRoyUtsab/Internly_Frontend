@@ -7,6 +7,7 @@ import {
   type ListQuery as PageQuery,
 } from '@/lib/api/lists';
 import { serverApi } from '@/lib/api/server';
+import type { AccessTier } from '@/lib/internships/types';
 import type { Application, PublicInternship, ReceivedApplication, StatusChange } from './types';
 
 export async function getInternship(id: string): Promise<PublicInternship | null> {
@@ -52,9 +53,26 @@ export async function findMyApplication(internshipId: string): Promise<Applicati
   return items.find((application) => application.internshipId === internshipId);
 }
 
-export async function isSaved(internshipId: string): Promise<boolean> {
+/** Null when the student's profile was deleted, so nothing can be saved. */
+async function savedIds(): Promise<Set<string> | null> {
   const saved = await orNull(
     serverApi<{ items: { internshipId: string }[] }>('/saved-internships?limit=100'),
   );
-  return !!saved?.items.some((item) => item.internshipId === internshipId);
+  return saved && new Set(saved.items.map((item) => item.internshipId));
+}
+
+export async function isSaved(internshipId: string): Promise<boolean> {
+  return !!(await savedIds())?.has(internshipId);
+}
+
+/**
+ * For the public internship pages: null when the visitor cannot save internships.
+ * Those pages also work without the saved ones, so an error only hides the buttons.
+ */
+export async function savedIdsFor(tier: AccessTier): Promise<Set<string> | null> {
+  if (tier !== 'FREE' && tier !== 'PREMIUM') return null;
+  return savedIds().catch((error) => {
+    console.error('Could not load the saved internships', error);
+    return null;
+  });
 }
