@@ -24,9 +24,16 @@ const NoticeContext = createContext<(notice: Notice) => void>(() => {});
 /** Heading, the result of the last action, and the page's content. */
 export function ActionPage({
   children,
+  initialNotice,
   ...heading
-}: ComponentProps<typeof PageHeading> & { children: ReactNode }) {
-  const [shown, setShown] = useState<{ id: number; notice: Notice }>();
+}: ComponentProps<typeof PageHeading> & {
+  children: ReactNode;
+  /** The result of an action taken on another page; the next action replaces it. */
+  initialNotice?: Notice;
+}) {
+  const [shown, setShown] = useState<{ id: number; notice: Notice } | undefined>(
+    initialNotice && { id: 0, notice: initialNotice },
+  );
   return (
     <NoticeContext
       value={(notice) => setShown((previous) => ({ id: (previous?.id ?? 0) + 1, notice }))}
