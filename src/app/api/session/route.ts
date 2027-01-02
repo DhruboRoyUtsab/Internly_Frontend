@@ -1,4 +1,5 @@
 import { endSession, getCurrentUser, getFreshAccessToken } from '@/lib/auth/session';
+import { isTrustedRequest } from '@/lib/security/same-origin';
 
 const headers = { 'Cache-Control': 'no-store' };
 
@@ -13,7 +14,8 @@ export async function GET() {
 }
 
 /** Sign out. */
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  if (!isTrustedRequest(request)) return new Response(null, { status: 403, headers });
   await endSession();
   return new Response(null, { status: 204, headers });
 }
