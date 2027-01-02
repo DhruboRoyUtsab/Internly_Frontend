@@ -10,7 +10,10 @@ export function DocumentRow({ request }: { request: Verification }) {
   const { name, href } = documentLink(request);
   return (
     <div className="flex items-center gap-4 rounded-md bg-page p-4">
-      <IconTile icon={FileText} />
+      {/* On phones the file name needs the space. */}
+      <span className="hidden sm:block">
+        <IconTile icon={FileText} />
+      </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-body-s font-semibold" title={name}>
           {name}

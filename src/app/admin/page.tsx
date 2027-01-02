@@ -169,7 +169,7 @@ async function WaitingList() {
   const reviewAll = '/admin/verifications?status=PENDING';
   return (
     <Card className="flex min-w-0 flex-col gap-3">
-      <div className="flex min-h-10 items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <h2 className="text-h3">Waiting for review</h2>
         <Link href={reviewAll} className="text-body-s font-semibold text-primary hover:underline">
           View all

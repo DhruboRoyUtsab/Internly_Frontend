@@ -173,7 +173,7 @@ export function Stat({
         <Icon aria-hidden className="size-5" />
       </span>
       <div className="min-w-0">
-        <p className="text-h2 text-ink">{value}</p>
+        <p className="text-h2 wrap-anywhere text-ink">{value}</p>
         <p className="text-body-s text-caption">{label}</p>
       </div>
     </div>

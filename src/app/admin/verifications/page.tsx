@@ -150,13 +150,15 @@ async function RequestList({ filters }: { filters: z.infer<typeof requestFilters
               <Th>Document</Th>
               <Th>Submitted</Th>
               <Th>Status</Th>
-              <Th className="text-right">Actions</Th>
+              <Th pinned className="text-right">
+                Actions
+              </Th>
             </tr>
           </thead>
           <tbody>
             {rows.map(({ request, name, email, actions }) => (
               <tr key={request.id}>
-                <Td className="min-w-56">
+                <Td className="min-w-70">
                   <Person name={name} email={email} />
                 </Td>
                 <Td>
@@ -166,7 +168,7 @@ async function RequestList({ filters }: { filters: z.infer<typeof requestFilters
                 <Td>
                   <StatusBadge request={request} />
                 </Td>
-                <Td>{actions(false)}</Td>
+                <Td pinned>{actions(false)}</Td>
               </tr>
             ))}
           </tbody>
