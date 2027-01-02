@@ -29,8 +29,11 @@ export async function countOpenInternships(): Promise<number> {
 // The last six months, oldest first; months without any are zero. `month` is "2026-11".
 export const getSignUps = () =>
   serverApi<{ month: string; count: number }[]>('/admin/dashboard/sign-ups');
+/** One series per currency; none before the first payment. */
 export const getRevenue = cache(() =>
-  serverApi<{ month: string; amount: number }[]>('/admin/dashboard/revenue'),
+  serverApi<{ currency: string; months: { month: string; amount: number }[] }[]>(
+    '/admin/dashboard/revenue',
+  ),
 );
 
 /** For parts of a page that show their own error, so one failure does not replace the page. */

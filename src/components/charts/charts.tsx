@@ -14,6 +14,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { formatMoney } from '@/lib/billing/billing';
 
 // Import these from './index', which loads Recharts only on pages that show a chart.
 
@@ -29,36 +30,36 @@ export interface ChartProps {
   /** What the values are, e.g. "sign-ups". Used by the tooltip and the table. */
   noun: string;
   data: ChartPoint[];
-  /** Shows values as US dollars. */
-  money?: boolean;
+  /** Shows values as money, e.g. "USD". */
+  currency?: string;
 }
 
-const show = (value: number, money?: boolean) =>
-  money ? `$${value.toFixed(2)}` : value.toLocaleString('en-US');
+const show = (value: number, currency?: string) =>
+  currency ? formatMoney(value, currency) : value.toLocaleString('en-US');
 
 const axisText = { fill: 'var(--color-caption)', fontSize: 13 };
 const valueText = { fill: 'var(--color-ink)', fontSize: 12, fontWeight: 600 };
 
-function Tip({ active, payload, noun, money }: TipProps) {
+function Tip({ active, payload, noun, currency }: TipProps) {
   const point = payload?.[0]?.payload;
   if (!active || !point) return null;
   return (
     <div className="rounded-sm bg-ink px-3 py-2 shadow-overlay">
       <p className="text-body-s font-semibold text-surface">
-        {show(point.value, money)}
-        {!money && ` ${noun}`}
+        {show(point.value, currency)}
+        {!currency && ` ${noun}`}
       </p>
       <p className="text-note text-line-strong">{point.name ?? point.label}</p>
     </div>
   );
 }
-interface TipProps extends Pick<ChartProps, 'noun' | 'money'> {
+interface TipProps extends Pick<ChartProps, 'noun' | 'currency'> {
   active?: boolean;
   payload?: readonly { payload?: ChartPoint }[];
 }
 
 /** The same numbers for screen readers. */
-function DataTable({ data, noun, money }: ChartProps) {
+function DataTable({ data, noun, currency }: ChartProps) {
   return (
     <table className="sr-only">
       <thead>
@@ -71,7 +72,7 @@ function DataTable({ data, noun, money }: ChartProps) {
         {data.map((point) => (
           <tr key={point.name ?? point.label}>
             <th scope="row">{point.name ?? point.label}</th>
-            <td>{show(point.value, money)}</td>
+            <td>{show(point.value, currency)}</td>
           </tr>
         ))}
       </tbody>
@@ -80,7 +81,7 @@ function DataTable({ data, noun, money }: ChartProps) {
 }
 
 /** One bar per period, with its value on top. Best for up to about eight bars. */
-export function ColumnChart({ data, noun, money }: ChartProps) {
+export function ColumnChart({ data, noun, currency }: ChartProps) {
   return (
     <div className="relative">
       <ResponsiveContainer width="100%" height={208}>
@@ -93,7 +94,7 @@ export function ColumnChart({ data, noun, money }: ChartProps) {
             interval={0}
           />
           <Tooltip
-            content={<Tip noun={noun} money={money} />}
+            content={<Tip noun={noun} currency={currency} />}
             cursor={{ fill: 'var(--color-page)' }}
           />
           <Bar
@@ -106,19 +107,19 @@ export function ColumnChart({ data, noun, money }: ChartProps) {
             <LabelList
               dataKey="value"
               position="top"
-              formatter={(value) => show(Number(value), money)}
+              formatter={(value) => show(Number(value), currency)}
               {...valueText}
             />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-      <DataTable data={data} noun={noun} money={money} />
+      <DataTable data={data} noun={noun} currency={currency} />
     </div>
   );
 }
 
 /** One horizontal bar per group, for names that do not fit under a column. */
-export function RowChart({ data, noun, money }: ChartProps) {
+export function RowChart({ data, noun, currency }: ChartProps) {
   return (
     <div className="relative">
       <ResponsiveContainer width="100%" height={208}>
@@ -135,7 +136,7 @@ export function RowChart({ data, noun, money }: ChartProps) {
             interval={0}
           />
           <Tooltip
-            content={<Tip noun={noun} money={money} />}
+            content={<Tip noun={noun} currency={currency} />}
             cursor={{ fill: 'var(--color-page)' }}
           />
           <Bar
@@ -148,19 +149,19 @@ export function RowChart({ data, noun, money }: ChartProps) {
             <LabelList
               dataKey="value"
               position="right"
-              formatter={(value) => show(Number(value), money)}
+              formatter={(value) => show(Number(value), currency)}
               {...valueText}
             />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-      <DataTable data={data} noun={noun} money={money} />
+      <DataTable data={data} noun={noun} currency={currency} />
     </div>
   );
 }
 
 /** A line over time, with the newest value written at its end. */
-export function TrendChart({ data, noun, money }: ChartProps) {
+export function TrendChart({ data, noun, currency }: ChartProps) {
   return (
     <div className="relative">
       <ResponsiveContainer width="100%" height={244}>
@@ -185,7 +186,7 @@ export function TrendChart({ data, noun, money }: ChartProps) {
             domain={[0, data.some((point) => point.value > 3) ? 'auto' : 3]}
           />
           <Tooltip
-            content={<Tip noun={noun} money={money} />}
+            content={<Tip noun={noun} currency={currency} />}
             cursor={{ stroke: 'var(--color-line-strong)' }}
           />
           <Area
@@ -204,7 +205,7 @@ export function TrendChart({ data, noun, money }: ChartProps) {
               content={({ x, y, index, value }) =>
                 index === data.length - 1 ? (
                   <text x={Number(x) + 12} y={Number(y)} dy={4} {...valueText}>
-                    {show(Number(value), money)}
+                    {show(Number(value), currency)}
                   </text>
                 ) : null
               }
@@ -212,7 +213,7 @@ export function TrendChart({ data, noun, money }: ChartProps) {
           </Area>
         </AreaChart>
       </ResponsiveContainer>
-      <DataTable data={data} noun={noun} money={money} />
+      <DataTable data={data} noun={noun} currency={currency} />
     </div>
   );
 }
@@ -224,7 +225,7 @@ const sliceColors = ['var(--color-chart-1)', 'var(--color-chart-2)', 'var(--colo
  * checked for colour blindness as a set of three. Keep the order of `data` fixed, so a
  * part keeps its colour.
  */
-export function DonutChart({ data, noun }: Omit<ChartProps, 'money'>) {
+export function DonutChart({ data, noun }: Omit<ChartProps, 'currency'>) {
   const total = data.reduce((sum, point) => sum + point.value, 0);
   const slices = data.map((point, index) => ({ ...point, fill: sliceColors[index] }));
   return (

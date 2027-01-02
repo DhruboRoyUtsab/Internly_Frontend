@@ -10,7 +10,14 @@ import { api } from '@/lib/api/client';
 import { ApiError } from '@/lib/api/envelope';
 import { formatDate } from '@/lib/format';
 
-export function CancelSubscription({ until }: { until: string | null }) {
+export function CancelSubscription({
+  until,
+  paused = false,
+}: {
+  until: string | null;
+  /** The last payment failed, so there is no paid time left and it ends at once. */
+  paused?: boolean;
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
@@ -46,7 +53,7 @@ export function CancelSubscription({ until }: { until: string | null }) {
         footer={
           <>
             <Button variant="secondary" onClick={() => setOpen(false)} disabled={pending}>
-              Keep Premium
+              {paused ? 'Keep subscription' : 'Keep Premium'}
             </Button>
             <Button variant="danger" onClick={cancel} loading={pending}>
               Cancel subscription
@@ -56,9 +63,11 @@ export function CancelSubscription({ until }: { until: string | null }) {
       >
         <div className="flex flex-col gap-5">
           <p className="text-ink-2">
-            {until
-              ? `You keep Premium until ${formatDate(until)} and will not be charged again. After that you are on the free plan.`
-              : 'You will not be charged again.'}
+            {paused
+              ? 'It ends now, and your card will not be tried again. You can get Premium again at any time.'
+              : until
+                ? `You keep Premium until ${formatDate(until)} and will not be charged again. After that you are on the free plan.`
+                : 'You will not be charged again.'}
           </p>
           <FormAlert message={error} />
         </div>

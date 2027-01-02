@@ -8,6 +8,9 @@ describe('notifications', () => {
     expect(href('APPLICATION_STATUS_UPDATED')).toBe('/student/applications/1');
     expect(href('APPLICATION_RECEIVED')).toBe('/recruiter/applicants/1');
     expect(href('INTERNSHIP_MATCH')).toBe('/internships/1');
+    expect(href('INTERNSHIP_REMOVED')).toBe('/student/applications/1');
+    expect(href('VERIFICATION_APPROVED')).toBe('/student/verification');
+    expect(href('VERIFICATION_REJECTED')).toBe('/student/verification');
     expect(href('INTERNSHIP_MATCH', null)).toBeNull();
     expect(href('toString')).toBeNull();
   });

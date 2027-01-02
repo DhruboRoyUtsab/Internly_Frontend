@@ -36,8 +36,8 @@ export default async function SubscriptionPage() {
           )}
           {state === 'pastDue' && (
             <Alert tone="danger" title="Your last payment failed">
-              Premium is paused. The card may be tried again. If the subscription ends, you can
-              subscribe again from the Premium page.
+              Premium is paused, and the card may be tried again. To pay with another card, cancel
+              this subscription and then get Premium again.
             </Alert>
           )}
           <CurrentPlan subscription={subscription} state={state} />
@@ -98,6 +98,7 @@ function CurrentPlan({
         )}
       </dl>
       {state === 'active' && <CancelSubscription until={currentPeriodEnd} />}
+      {state === 'pastDue' && <CancelSubscription until={null} paused />}
       {ended && (
         <div>
           <SeePremium>Get Premium again</SeePremium>

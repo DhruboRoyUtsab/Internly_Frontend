@@ -19,6 +19,14 @@ export function formatMoney(amount: Decimal, currency: string): string {
   }
 }
 
+/** "$4.99 + BDT 500.00": amounts in different currencies cannot be added up. */
+export function formatAmounts(amounts: { amount: number; currency: string }[]): string {
+  // A currency without money only matters when there is nothing else to show.
+  const shown = amounts.filter(({ amount }) => amount !== 0);
+  if (shown.length === 0) return formatMoney(0, amounts[0]?.currency ?? 'USD');
+  return shown.map(({ amount, currency }) => formatMoney(amount, currency)).join(' + ');
+}
+
 export type SubscriptionState = 'none' | 'active' | 'ending' | 'pastDue' | 'ended';
 
 export function subscriptionState({

@@ -15,7 +15,7 @@ import { EmptyState, ListSkeleton } from '@/components/ui/states';
 import { Pagination, Table, Td, Th } from '@/components/ui/table';
 import { PAGE_SIZE, paymentFilters, queryString } from '@/lib/admin/filters';
 import { orUndefined } from '@/lib/admin/queries';
-import { formatMoney, paymentBadges, refundable } from '@/lib/billing/billing';
+import { formatAmounts, formatMoney, paymentBadges, refundable } from '@/lib/billing/billing';
 import { getBillingOverview, listPayments } from '@/lib/billing/queries';
 import type { BillingOverview, PaymentWithUser } from '@/lib/billing/types';
 import { formatDateTime } from '@/lib/format';
@@ -56,13 +56,17 @@ async function LoadedStats() {
   return <PaymentStats overview={await orUndefined(getBillingOverview())} />;
 }
 
-// The API adds all payments up as they are, so these figures assume one currency, USD.
 function PaymentStats({ overview }: { overview?: BillingOverview }) {
-  const money = (amount?: number) => (amount === undefined ? '–' : formatMoney(amount, 'USD'));
+  const money = (field: 'total' | 'refunded') =>
+    overview
+      ? formatAmounts(
+          overview.revenue.map((entry) => ({ amount: entry[field], currency: entry.currency })),
+        )
+      : '–';
   return (
     <div className="grid grid-cols-2 gap-3 lg:gap-5 xl:grid-cols-4">
-      <Stat icon={Banknote} label="Revenue after refunds" value={money(overview?.totalRevenue)} />
-      <Stat icon={Undo2} label="Refunded" value={money(overview?.refundedAmount)} />
+      <Stat icon={Banknote} label="Revenue after refunds" value={money('total')} />
+      <Stat icon={Undo2} label="Refunded" value={money('refunded')} />
       <Stat icon={CircleCheck} label="Paid" value={overview?.successfulPayments ?? '–'} />
       <Stat icon={CircleAlert} label="Failed" value={overview?.failedPayments ?? '–'} />
     </div>

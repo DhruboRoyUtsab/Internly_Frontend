@@ -57,12 +57,12 @@ export type PaymentWithUser = Payment & { user: User | null };
 
 /** `GET /admin/analytics/overview` */
 export interface BillingOverview {
-  totalRevenue: number;
+  /** One entry per currency; empty before the first payment. */
+  revenue: { currency: string; total: number; refunded: number; monthlyRecurring: number }[];
   activeSubscribers: number;
   totalSubscribers: number;
   successfulPayments: number;
   failedPayments: number;
-  refundedAmount: number;
 }
 
 /** `GET /admin/audit-logs` */

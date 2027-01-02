@@ -34,7 +34,11 @@ const isDecided = (status: ApplicationStatus) => status === 'OFFERED' || status 
 
 /** The "Status history" steps. Recruiters make the decision, so they see no step for it. */
 export function historySteps(
-  { status, appliedAt }: Pick<Application, 'status' | 'appliedAt'>,
+  {
+    status,
+    appliedAt,
+    internship,
+  }: Pick<Application, 'status' | 'appliedAt'> & Partial<Pick<Application, 'internship'>>,
   history: StatusChange[],
   viewer: 'student' | 'recruiter' = 'student',
 ): TimelineStep[] {
@@ -54,7 +58,8 @@ export function historySteps(
       });
     }
   }
-  if (isDecided(status)) return steps;
+  // Null means the internship was removed, so no decision will follow.
+  if (isDecided(status) || internship === null) return steps;
   if (viewer === 'recruiter') {
     steps.push({ ...steps.pop()!, state: 'current' });
   } else {

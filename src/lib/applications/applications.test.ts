@@ -149,6 +149,13 @@ describe('historySteps', () => {
     expect(last('REJECTED')).toEqual(['rejected', 'Rejected']);
   });
 
+  it('promises no decision once the internship was removed', () => {
+    const application = { status: 'APPLIED', appliedAt: at, internship: null } as const;
+    expect(historySteps(application, [change('APPLIED')]).map(({ title }) => title)).toEqual([
+      'Applied',
+    ]);
+  });
+
   it('shows recruiters where the application is now', () => {
     const states = (status: ApplicationStatus) =>
       historySteps({ status, appliedAt: at }, [change('APPLIED'), change(status)], 'recruiter').map(

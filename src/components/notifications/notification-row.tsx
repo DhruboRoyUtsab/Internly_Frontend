@@ -1,7 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { Bell, Briefcase, CircleCheck, Search, Trash2, User, type LucideIcon } from 'lucide-react';
+import {
+  Bell,
+  Briefcase,
+  CircleAlert,
+  CircleCheck,
+  Search,
+  Trash2,
+  User,
+  type LucideIcon,
+} from 'lucide-react';
 import { useAction } from '@/components/action-page';
 import { Button } from '@/components/ui/button';
 import { notificationsChanged } from '@/hooks/use-unread-count';
@@ -19,6 +28,9 @@ const icons: Record<string, LucideIcon> = {
   APPLICATION_STATUS_UPDATED: Briefcase,
   APPLICATION_RECEIVED: User,
   INTERNSHIP_MATCH: Search,
+  INTERNSHIP_REMOVED: CircleAlert,
+  VERIFICATION_APPROVED: CircleCheck,
+  VERIFICATION_REJECTED: CircleAlert,
 };
 
 export function NotificationRow({ notification }: { notification: Notification }) {

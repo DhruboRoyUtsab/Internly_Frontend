@@ -30,13 +30,18 @@ const pages: Record<string, string> = {
   APPLICATION_STATUS_UPDATED: '/student/applications',
   APPLICATION_RECEIVED: '/recruiter/applicants',
   INTERNSHIP_MATCH: '/internships',
+  INTERNSHIP_REMOVED: '/student/applications',
 };
+
+/** Students have one verification request, so its page needs no id. */
+const VERIFICATION = /^VERIFICATION_(APPROVED|REJECTED)$/;
 
 /** The page a notification is about, or null when there is none. */
 export function notificationHref({
   type,
   relatedEntityId,
 }: Pick<Notification, 'type' | 'relatedEntityId'>): string | null {
+  if (VERIFICATION.test(type)) return '/student/verification';
   const page = Object.hasOwn(pages, type) && pages[type];
   return page && relatedEntityId ? `${page}/${relatedEntityId}` : null;
 }

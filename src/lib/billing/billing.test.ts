@@ -6,6 +6,7 @@ import {
   actionName,
   actorName,
   auditValue,
+  formatAmounts,
   formatMoney,
   isDemoCheckout,
   isExpiredActive,
@@ -20,6 +21,14 @@ it('formats money from the decimals the API sends as text', () => {
   expect(formatMoney(1200, 'usd')).toBe('$1,200.00');
   // An admin can type any code; a page must not crash on it.
   expect(formatMoney('5', 'nonsense')).toBe('5.00 nonsense');
+});
+
+it('keeps currencies apart in totals', () => {
+  const usd = { amount: 9.98, currency: 'USD' };
+  expect(formatAmounts([])).toBe('$0.00');
+  expect(formatAmounts([usd, { amount: 0, currency: 'EUR' }])).toBe('$9.98');
+  expect(formatAmounts([usd, { amount: 5, currency: 'EUR' }])).toBe('$9.98 + €5.00');
+  expect(formatAmounts([{ amount: 0, currency: 'EUR' }])).toBe('€0.00');
 });
 
 describe('subscriptionState', () => {

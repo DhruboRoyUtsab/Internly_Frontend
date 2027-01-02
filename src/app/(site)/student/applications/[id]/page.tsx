@@ -51,6 +51,11 @@ export default async function ApplicationPage({ params }: PageProps<'/student/ap
           {history.at(-1)?.note && 'Read the recruiter note in the status history below.'}
         </Alert>
       )}
+      {!internship && (
+        <Alert tone="warning" title="This internship was removed">
+          Your application stays here for you to read, but its status will not change any more.
+        </Alert>
+      )}
       <Columns side={<InternshipCard title="Internship" internship={internship} />}>
         <Card className="flex flex-col gap-5">
           <h2 className="text-h3">Status history</h2>

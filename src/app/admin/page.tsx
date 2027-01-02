@@ -18,6 +18,7 @@ import {
   listVerifications,
   orUndefined,
 } from '@/lib/admin/queries';
+import { formatAmounts } from '@/lib/billing/billing';
 import { formatMonth, formatShortDate } from '@/lib/format';
 import { documentLink, submittedAt } from '@/lib/student/verification';
 
@@ -85,12 +86,16 @@ async function WaitingCount() {
 }
 
 async function RevenueThisMonth() {
-  const amount = (await orUndefined(getRevenue()))?.at(-1)?.amount;
+  const series = await orUndefined(getRevenue());
+  const amounts = series?.map(({ currency, months }) => ({
+    currency,
+    amount: months.at(-1)?.amount ?? 0,
+  }));
   return (
     <Stat
       icon={Banknote}
       label="Revenue this month"
-      value={amount === undefined ? '–' : `$${amount.toFixed(2)}`}
+      value={amounts ? formatAmounts(amounts) : '–'}
     />
   );
 }
@@ -133,24 +138,29 @@ async function UsersByRole() {
 }
 
 async function Revenue() {
-  const months = await orUndefined(getRevenue());
-  if (!months) return <LoadError what="revenue" />;
-  if (months.every(({ amount }) => amount === 0)) {
+  const all = await orUndefined(getRevenue());
+  if (!all) return <LoadError what="revenue" />;
+  const series = all.filter(({ months }) => months.some(({ amount }) => amount !== 0));
+  if (series.length === 0) {
     return (
       <EmptyState icon={Banknote} title="No payments yet">
         Revenue appears here after the first Premium payment.
       </EmptyState>
     );
   }
-  return (
-    <ChartCard title="Revenue per month" description="Payments minus refunds, in USD">
+  return series.map(({ currency, months }) => (
+    <ChartCard
+      key={currency}
+      title="Revenue per month"
+      description={`Payments minus refunds, in ${currency}`}
+    >
       <ColumnChart
         noun="Revenue"
-        money
+        currency={currency}
         data={months.map(({ month, amount }) => ({ ...formatMonth(month), value: amount }))}
       />
     </ChartCard>
-  );
+  ));
 }
 
 async function WaitingList() {
