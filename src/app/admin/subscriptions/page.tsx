@@ -151,7 +151,9 @@ async function SubscriptionList({ filters }: { filters: z.infer<typeof subscript
               <Th>Status</Th>
               <Th>Period</Th>
               <Th>Started</Th>
-              <Th className="text-right">Actions</Th>
+              <Th pinned className="text-right">
+                Actions
+              </Th>
             </tr>
           </thead>
           <tbody>
@@ -166,7 +168,7 @@ async function SubscriptionList({ filters }: { filters: z.infer<typeof subscript
                 </Td>
                 <Td className="whitespace-nowrap">{periodText(subscription, expired)}</Td>
                 <Td className="whitespace-nowrap">{formatShortDate(subscription.createdAt)}</Td>
-                <Td className="text-right">
+                <Td pinned className="text-right">
                   {canEnd && <EndSubscription id={subscription.id} name={name} email={email} />}
                 </Td>
               </tr>

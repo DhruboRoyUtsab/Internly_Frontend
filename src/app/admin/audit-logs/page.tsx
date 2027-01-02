@@ -94,7 +94,9 @@ async function AuditList({ filters }: { filters: z.infer<typeof auditFilters> })
               <Th>Area</Th>
               <Th>By</Th>
               <Th>Time</Th>
-              <Th className="text-right">Details</Th>
+              <Th pinned className="text-right">
+                Details
+              </Th>
             </tr>
           </thead>
           <tbody>
@@ -104,7 +106,7 @@ async function AuditList({ filters }: { filters: z.infer<typeof auditFilters> })
                 <Td>{entityName(log.entityName)}</Td>
                 <Td className="max-w-60 wrap-break-word">{actorName(log)}</Td>
                 <Td className="whitespace-nowrap">{formatDateTime(log.createdAt)}</Td>
-                <Td className="text-right">
+                <Td pinned className="text-right">
                   <AuditDetails log={log} />
                 </Td>
               </tr>

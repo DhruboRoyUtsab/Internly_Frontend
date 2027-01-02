@@ -135,7 +135,9 @@ async function PaymentList({ filters }: { filters: z.infer<typeof paymentFilters
               <Th>Amount</Th>
               <Th>Status</Th>
               <Th>Date</Th>
-              <Th className="text-right">Actions</Th>
+              <Th pinned className="text-right">
+                Actions
+              </Th>
             </tr>
           </thead>
           <tbody>
@@ -156,7 +158,7 @@ async function PaymentList({ filters }: { filters: z.infer<typeof paymentFilters
                   <PaymentBadge status={payment.status} />
                 </Td>
                 <Td className="whitespace-nowrap">{formatDateTime(payment.createdAt)}</Td>
-                <Td className="text-right">
+                <Td pinned className="text-right">
                   {left > 0 && <RefundPayment payment={payment} left={left} name={name} />}
                 </Td>
               </tr>
