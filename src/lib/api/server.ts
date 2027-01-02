@@ -2,6 +2,7 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { ACCESS_COOKIE, API_URL } from '@/lib/auth/tokens';
 import { readEnvelope, type Envelope } from './envelope';
+import { forwardedFor } from './forwarded';
 
 type Options = Omit<RequestInit, 'body'> & { body?: unknown };
 
@@ -26,7 +27,9 @@ export async function serverApiWithMeta<T, M = unknown>(
   options: Options = {},
 ): Promise<Envelope<T, M>> {
   const token = (await cookies()).get(ACCESS_COOKIE)?.value;
-  return readEnvelope<T, M>(await send(path, { ...options, cache: 'no-store' }, token));
+  // The API limits guests by address, so it needs theirs instead of this server's.
+  const headers = { ...(await forwardedFor()), ...options.headers };
+  return readEnvelope<T, M>(await send(path, { ...options, headers, cache: 'no-store' }, token));
 }
 
 export async function serverApi<T>(path: `/${string}`, options?: Options): Promise<T> {
