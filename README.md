@@ -64,6 +64,8 @@ Each has a `...WithMeta` version that also returns pagination. They throw `ApiEr
 
 The tokens are in httpOnly cookies, so browser code cannot read them. Browser calls go through `/api/backend/*`, which adds the token. The API therefore needs no CORS setup for this app.
 
+**Security:** `src/lib/security/` holds the security headers and the check that refuses changes sent by other websites. A new route handler that changes something must call `isTrustedRequest()`. A script, font or API from another website must first be allowed in `contentSecurityPolicy()`.
+
 **Signed-in user:** `useSession()` in Client Components, `requireUser()` or `requireRole('ADMIN')` on the server.
 
 **Forms:** Zod schema with the same rules as the back-end DTO, plus React Hook Form. In `catch`, call `applyServerError(form, error, 'email')` to show 400 and 409 errors. Pass `loading` to the submit `Button`.
