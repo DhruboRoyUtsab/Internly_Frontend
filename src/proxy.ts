@@ -7,7 +7,7 @@ import {
   sessionCookies,
 } from '@/lib/auth/tokens';
 
-const PROTECTED = /^\/(student|recruiter|admin|account)(\/|$)/;
+const PROTECTED = /^\/(student|recruiter|admin|account|internships\/[^/]+\/apply)(\/|$)/;
 
 /**
  * Refreshes an expired access token before a page renders (Server Components cannot

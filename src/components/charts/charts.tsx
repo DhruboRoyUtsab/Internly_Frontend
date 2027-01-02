@@ -117,6 +117,48 @@ export function ColumnChart({ data, noun, money }: ChartProps) {
   );
 }
 
+/** One horizontal bar per group, for names that do not fit under a column. */
+export function RowChart({ data, noun, money }: ChartProps) {
+  return (
+    <div className="relative">
+      <ResponsiveContainer width="100%" height={208}>
+        <BarChart data={data} layout="vertical" margin={{ top: 0, right: 32, bottom: 0, left: 0 }}>
+          {/* Keeps a scale when every value is zero. */}
+          <XAxis type="number" hide domain={[0, (max: number) => Math.max(max, 1)]} />
+          <YAxis
+            type="category"
+            dataKey="label"
+            width={104}
+            tick={{ ...axisText, textAnchor: 'start', dx: -96 }}
+            tickLine={false}
+            axisLine={false}
+            interval={0}
+          />
+          <Tooltip
+            content={<Tip noun={noun} money={money} />}
+            cursor={{ fill: 'var(--color-page)' }}
+          />
+          <Bar
+            dataKey="value"
+            fill="var(--color-chart-1)"
+            barSize={20}
+            radius={[0, 4, 4, 0]}
+            isAnimationActive={false}
+          >
+            <LabelList
+              dataKey="value"
+              position="right"
+              formatter={(value) => show(Number(value), money)}
+              {...valueText}
+            />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+      <DataTable data={data} noun={noun} money={money} />
+    </div>
+  );
+}
+
 /** A line over time, with the newest value written at its end. */
 export function TrendChart({ data, noun, money }: ChartProps) {
   return (

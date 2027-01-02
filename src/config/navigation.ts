@@ -38,6 +38,7 @@ export const studentNav: NavItem[] = [
 ];
 
 export const studentMenu: NavItem[] = [
+  { label: 'Dashboard', href: '/student', icon: ChartColumn },
   { label: 'My profile', href: '/student/profile', icon: User },
   { label: 'Verification', href: '/student/verification', icon: CircleCheck },
   { label: 'Alert preferences', href: '/student/alerts', icon: Bell },
