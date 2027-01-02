@@ -84,11 +84,11 @@ export function UserActions({ user, card = false }: { user: User; card?: boolean
           }
           hide={{
             title: 'Hide account',
-            text: 'The user cannot sign in. Data stays in the database. Only a developer can bring it back.',
+            text: 'The user cannot sign in. A Premium subscription does not renew. Data stays in the database. Only a developer can bring it back.',
             notice: { title: 'User hidden', text: `${user.fullName} can no longer sign in.` },
           }}
           erase={{
-            text: 'Erases the account with its profile, verification and payments. This cannot be undone.',
+            text: 'Erases the account with its profile, verification and payments, and ends a Premium subscription. This cannot be undone.',
             notice: { title: 'User deleted', text: `The account of ${user.fullName} was erased.` },
           }}
         />
@@ -158,6 +158,14 @@ function RoleDialog({ user, onClose }: { user: User; onClose: () => void }) {
           onChange={setRole}
           disabled={pending}
         />
+        {user.role === 'STUDENT' && role !== 'STUDENT' && (
+          <p className="text-body-s text-ink-2">A Premium subscription does not renew any more.</p>
+        )}
+        {user.role === 'RECRUITER' && role !== 'RECRUITER' && (
+          <p className="text-body-s text-ink-2">
+            Students no longer see the internships of this recruiter.
+          </p>
+        )}
         <FormAlert message={error} />
       </div>
     </Modal>
@@ -204,7 +212,8 @@ function SuspendDialog({ user, onClose }: { user: User; onClose: () => void }) {
         />
         <p className="wrap-break-word text-ink-2">
           {user.fullName} will be signed out right away and cannot sign in again until you
-          reactivate the account. Profile and applications are kept.
+          reactivate the account. Profile and applications are kept. A Premium subscription does not
+          renew any more.
         </p>
         <FormAlert message={error} />
       </div>

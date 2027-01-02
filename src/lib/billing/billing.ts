@@ -38,12 +38,24 @@ export function subscriptionState({
   return subscription.status === 'PAST_DUE' ? 'pastDue' : 'ended';
 }
 
+/** Stripe charges a renewal a little late. Same as premium-period.ts in the back end. */
+const RENEWAL_GRACE_MS = 24 * 60 * 60 * 1000;
+
 /** True when the API still says ACTIVE even though the paid period has already passed. */
 export function isExpiredActive(
-  { status, currentPeriodEnd }: Pick<Subscription, 'status' | 'currentPeriodEnd'>,
+  {
+    status,
+    currentPeriodEnd,
+    cancelAtPeriodEnd,
+    stripeSubscriptionId,
+  }: Pick<Subscription, 'status' | 'currentPeriodEnd'> &
+    Partial<Pick<Subscription, 'cancelAtPeriodEnd' | 'stripeSubscriptionId'>>,
   now = Date.now(),
 ): boolean {
-  return status === 'ACTIVE' && Boolean(currentPeriodEnd && Date.parse(currentPeriodEnd) <= now);
+  if (status !== 'ACTIVE' || !currentPeriodEnd) return false;
+  const renews =
+    !cancelAtPeriodEnd && stripeSubscriptionId && !stripeSubscriptionId.startsWith('sub_demo_');
+  return Date.parse(currentPeriodEnd) + (renews ? RENEWAL_GRACE_MS : 0) <= now;
 }
 
 /** What can still be refunded. */

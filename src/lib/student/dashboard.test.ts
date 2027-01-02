@@ -21,6 +21,11 @@ describe('student dashboard', () => {
   it('counts applications for the summary', () => {
     expect(summarize(applications)).toEqual({ applied: 6, inProgress: 4, offers: 1 });
     expect(summarize([])).toEqual({ applied: 0, inProgress: 0, offers: 0 });
+    // Nobody will look at an application to a removed internship.
+    expect(summarize([{ ...sent('APPLIED'), internship: null }])).toMatchObject({
+      applied: 1,
+      inProgress: 0,
+    });
   });
 
   it('counts applications by status, with zeros', () => {

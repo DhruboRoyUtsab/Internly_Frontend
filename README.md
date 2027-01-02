@@ -66,6 +66,8 @@ The tokens are in httpOnly cookies, so browser code cannot read them. Browser ca
 
 **Security:** `src/lib/security/` holds the security headers and the check that refuses changes sent by other websites. A new route handler that changes something must call `isTrustedRequest()`. A script, font or API from another website must first be allowed in `contentSecurityPolicy()`.
 
+**Visitor's address:** the API limits login attempts per address, and `src/instrumentation.ts` makes sure nobody can fake theirs. Behind a proxy or load balancer, set `TRUST_PROXY` to the number of them, usually `1`.
+
 **Signed-in user:** `useSession()` in Client Components, `requireUser()` or `requireRole('ADMIN')` on the server.
 
 **Forms:** Zod schema with the same rules as the back-end DTO, plus React Hook Form. In `catch`, call `applyServerError(form, error, 'email')` to show 400 and 409 errors. Pass `loading` to the submit `Button`.

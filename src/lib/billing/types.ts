@@ -24,6 +24,7 @@ export interface Subscription {
   currentPeriodStart: string | null;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
+  stripeSubscriptionId: string | null;
   canceledAt: string | null;
   endedAt: string | null;
   createdAt: string;

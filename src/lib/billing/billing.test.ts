@@ -62,6 +62,13 @@ describe('isExpiredActive', () => {
       isExpiredActive({ status: 'ACTIVE', currentPeriodEnd: '2026-12-25T00:00:00Z' }, now),
     ).toBe(false);
     expect(isExpiredActive({ status: 'ACTIVE', currentPeriodEnd: null }, now)).toBe(false);
+    const renewing = { status: 'ACTIVE', stripeSubscriptionId: 'sub_1' } as const;
+    expect(isExpiredActive({ ...renewing, currentPeriodEnd: '2026-12-19T23:00:00Z' }, now)).toBe(
+      false,
+    );
+    expect(isExpiredActive({ ...renewing, currentPeriodEnd: '2026-12-18T23:00:00Z' }, now)).toBe(
+      true,
+    );
     expect(
       isExpiredActive({ status: 'CANCELED', currentPeriodEnd: '2026-12-13T00:00:00Z' }, now),
     ).toBe(false);

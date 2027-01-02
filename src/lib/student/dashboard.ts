@@ -6,16 +6,18 @@ import { isClosed } from '@/lib/saved/saved';
 import type { SavedInternship } from '@/lib/saved/types';
 import type { Verification } from './types';
 
-type Sent = Pick<Application, 'status' | 'appliedAt'>;
+type Sent = Pick<Application, 'status' | 'appliedAt'> & Partial<Pick<Application, 'internship'>>;
 
 const count = (applications: Sent[], ...statuses: ApplicationStatus[]) =>
   applications.filter(({ status }) => statuses.includes(status)).length;
 
 /** The numbers of the summary cards. */
 export function summarize(applications: Sent[]) {
+  // Null means the internship was removed, so nothing will happen any more.
+  const open = applications.filter(({ internship }) => internship !== null);
   return {
     applied: applications.length,
-    inProgress: count(applications, 'APPLIED', 'UNDER_REVIEW', 'SHORTLISTED'),
+    inProgress: count(open, 'APPLIED', 'UNDER_REVIEW', 'SHORTLISTED'),
     offers: count(applications, 'OFFERED'),
   };
 }

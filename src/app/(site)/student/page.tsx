@@ -140,8 +140,7 @@ function Applications({ applications }: { applications?: Application[] }) {
         {applications.slice(0, LIST_LENGTH).map(({ id, internship, appliedAt, status }) => (
           <ListRow
             key={id}
-            // The API has no details once the internship was deleted.
-            href={internship && `/student/applications/${id}`}
+            href={`/student/applications/${id}`}
             title={internship?.title ?? 'Removed internship'}
             text={[internship?.companyName, formatShortDate(appliedAt)].filter(Boolean).join(' · ')}
             end={<StatusBadge status={status} />}
@@ -209,7 +208,7 @@ function ListRow({
   text,
   end,
 }: {
-  href: string | null;
+  href: string;
   title: string;
   text: string;
   end?: ReactNode;
@@ -218,13 +217,9 @@ function ListRow({
     <li className="flex items-center justify-between gap-3 border-t border-line py-3 last:pb-0">
       <div className="flex min-w-0 flex-col gap-0.5 wrap-break-word">
         <p className="text-body-s font-semibold">
-          {href ? (
-            <Link href={href} className="hover:text-primary hover:underline">
-              {title}
-            </Link>
-          ) : (
-            title
-          )}
+          <Link href={href} className="hover:text-primary hover:underline">
+            {title}
+          </Link>
         </p>
         <p className="text-note text-caption">{text}</p>
       </div>

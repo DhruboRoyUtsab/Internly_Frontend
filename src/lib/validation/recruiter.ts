@@ -43,7 +43,7 @@ export const recruiterSchema = z.object({
     .string()
     .trim()
     .refine(
-      (value) => !value || /^\+?[0-9\s\-()]{7,20}$/.test(value),
+      (value) => !value || /^(?=(?:\D*\d){7})\+?[0-9\s\-()]{7,20}$/.test(value),
       'Enter a phone number, like +880 1700 000000.',
     )
     .transform((value) => value || null),

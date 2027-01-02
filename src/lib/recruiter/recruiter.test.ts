@@ -10,6 +10,12 @@ describe('recruiterSchema', () => {
     );
   });
 
+  it('wants seven digits in a phone number', () => {
+    const { phone } = recruiterSchema.shape;
+    expect(phone.safeParse('+880 1700-000000').success).toBe(true);
+    expect(phone.safeParse('(((---)))').success).toBe(false);
+  });
+
   it('refuses what the API would refuse', () => {
     const result = recruiterSchema.safeParse({
       fullname: 'R',
